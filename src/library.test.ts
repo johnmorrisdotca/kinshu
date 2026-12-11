@@ -1,5 +1,6 @@
+import { countries } from "@johnmorrisdotca/kuni";
 import { describe, expect, it } from "vitest";
-import { cashBreakdown, quote } from "./index";
+import { accepted, bitcoinLaws, breakdown, cashBreakdown, isCurrencyCode, quote } from "./index";
 import { parts } from "./parts";
 import { bitcoinLaw } from "./bitcoin";
 import { currencies, currency } from "./currency";
@@ -32,6 +33,29 @@ describe("currencies", () => {
     expect(currenciesOf("AQ")).toEqual([]);
     expect(currenciesOf("nope")).toEqual([]);
   });
+
+  it("preserves the current tender list from Kuni in both directions", () => {
+    for (const { alpha2, currency: codes } of countries()) {
+      expect(currenciesOf(alpha2.toLowerCase()), alpha2).toEqual([...(codes ?? [])].sort());
+    }
+    for (const item of currencies()) {
+      expect(isCurrencyCode(item.code.toLowerCase())).toBe(true);
+      expect(item.name.en).not.toBe("");
+      expect(item.name.ja).not.toBe("");
+      for (const place of item.tender) {
+        expect(currenciesOf(place), `${place} / ${item.code}`).toContain(item.code);
+      }
+    }
+  });
+
+  it("uses case-insensitive codes and keeps unknown codes out of lookups", () => {
+    expect(isCurrencyCode("jp")).toBe(false);
+    expect(quote("cad")?.cash?.code).toBe("CAD");
+    expect(quote("zzz")).toBeNull();
+    expect(tender("zzz")).toEqual([]);
+    expect(accepted("usd")).toEqual([]);
+    expect(cashBreakdown(1, "zzz")).toBeNull();
+  });
 });
 
 describe("cash", () => {
@@ -61,6 +85,33 @@ describe("cash", () => {
     expect(cashBreakdown(1, "BHD")).toBeNull();
     expect(quote("CHF")?.tender).toEqual(["CH", "LI"]);
   });
+
+  it("preserves the refund sign and counts positive notes and coins", () => {
+    expect(cashBreakdown(-5.08, "cad")).toEqual({
+      exactMinor: -508,
+      cashMinor: -510,
+      parts: { sign: "$", whole: "-5", fraction: "08" },
+      pieces: [{ kind: "note", minor: 500, count: 1 }, { kind: "coin", minor: 10, count: 1 }],
+    });
+  });
+
+  it("uses a caller's drawer without changing its order and omits the remainder", () => {
+    const drawer = [{ minor: 5, kind: "coin" }, { minor: 20, kind: "note" }] as const;
+    expect(breakdown(-47, drawer)).toEqual([
+      { minor: 20, kind: "note", count: 2 },
+      { minor: 5, kind: "coin", count: 1 },
+    ]);
+    expect(drawer.map((piece) => piece.minor)).toEqual([5, 20]);
+    expect(breakdown(0, drawer)).toEqual([]);
+    expect(breakdown(47, [])).toEqual([]);
+  });
+
+  it("rejects fractional minor units and invalid drawer denominations", () => {
+    expect(() => breakdown(0.5, [])).toThrow(RangeError);
+    for (const minor of [0, -5, 2.5]) {
+      expect(() => breakdown(10, [{ kind: "coin", minor }])).toThrow(RangeError);
+    }
+  });
 });
 
 describe("bitcoin", () => {
@@ -68,5 +119,6 @@ describe("bitcoin", () => {
     expect(bitcoinLaw("SV")?.status).toBe("permitted");
     expect(bitcoinLaw("CN")).toBeNull();
     expect(bitcoinLaw("SV")?.source).toMatch(/^https:\/\/www\.jurisprudencia\.gob\.sv\//);
+    expect(bitcoinLaws()).toContainEqual(bitcoinLaw("sv"));
   });
 });

@@ -68,4 +68,45 @@ describe("issues at a year", () => {
     expect(issuesAt("BHD", "2026")).toEqual([]);
     expect(issues("EUR").length).toBeGreaterThan(0);
   });
+
+  it("includes a coin through the last day of the month its issuer stopped making it", () => {
+    const penny = issues("cad").find((issue) => issue.name === "1 cent coin");
+    assert.isDefined(penny);
+    expect(issueStanding(penny, "2012-05")).toBe("issued");
+    expect(issueStanding(penny, "2012-05-31")).toBe("issued");
+    expect(issueStanding(penny, "2012-06-01")).toBe("unknown");
+  });
+
+  it("counts the Canadian 1 dollar note through its last legal tender day", () => {
+    const namesOn = (on: string) => issuesAt("cad", on).map((issue) => issue.name);
+    expect(namesOn("2020-12-31")).toContain("1 dollar note");
+    expect(namesOn("2021-01-01")).not.toContain("1 dollar note");
+    expect(namesOn("2021-01-01")).toContain("1 dollar coin");
+  });
+
+  it("distinguishes an ended tender period from an honoured denomination", () => {
+    const note = issues("CAD").find((issue) => issue.name === "1 dollar note");
+    assert.isDefined(note);
+    const unredeemable = { ...note, honoured: false };
+    expect(issueStanding(unredeemable, "2020-12")).toBe("tender");
+    expect(issueStanding(unredeemable, "2021-01")).toBe("ended");
+  });
+
+  it("accepts partial issue dates without assuming a day the source does not give", () => {
+    const coin = issues("CAD").find((issue) => issue.name === "2 dollar coin");
+    assert.isDefined(coin);
+    const monthOnly = { ...coin, from: "1996-02", issuedTo: "1996-02" };
+    expect(issueStanding(monthOnly, "1996-01")).toBe("before");
+    expect(issueStanding(monthOnly, "1996-02-01")).toBe("issued");
+    expect(issueStanding(monthOnly, "1996-02-29")).toBe("issued");
+    expect(issueStanding(monthOnly, "1996-03")).toBe("tender");
+  });
+
+  it("does not infer an issue period when its dates and status are unknown", () => {
+    const coin = issues("CAD").find((issue) => issue.name === "1 cent coin");
+    assert.isDefined(coin);
+    const undated = { ...coin, from: null, issuedTo: null };
+    expect(issueStanding(undated, "2012")).toBe("unknown");
+    expect(issueStanding({ ...undated, stillTender: true }, "2012")).toBe("tender");
+  });
 });

@@ -37,4 +37,11 @@ describe("tenures", () => {
     expect(withdrawn("JP")).toEqual([]);
     expect(noteCensus("FR")).toBeNull();
   });
+
+  it("returns empty history for a place with no record", () => {
+    expect(tenures("not-a-country")).toEqual([]);
+    expect(former("not-a-country")).toEqual([]);
+    expect(redenominations("not-a-country")).toEqual([]);
+    expect(withdrawn("not-a-country")).toEqual([]);
+  });
 });

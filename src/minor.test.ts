@@ -21,4 +21,28 @@ describe("minor", () => {
   it("leaves a one-unit step alone", () => {
     expect(cashRound(18507, 1)).toBe(18507);
   });
+
+  it("rounds cash refunds symmetrically, including ties", () => {
+    expect(cashRound(-18507, 5)).toBe(-18505);
+    expect(cashRound(-18508, 5)).toBe(-18510);
+    expect(cashRound(-15, 10)).toBe(-20);
+    expect(cashRound(15, 10)).toBe(20);
+  });
+
+  it.each([NaN, Infinity, -Infinity])("rejects the non-finite amount %s", (amount) => {
+    expect(() => toMinor(amount, 2)).toThrow(RangeError);
+    expect(() => fromMinor(amount, 2)).toThrow(RangeError);
+  });
+
+  it.each([-1, 1.5, 7])("rejects the invalid exponent %s", (exponent) => {
+    expect(() => toMinor(1, exponent)).toThrow(RangeError);
+    expect(() => fromMinor(1, exponent)).toThrow(RangeError);
+  });
+
+  it("requires integer minor units and a positive integer cash step", () => {
+    expect(() => cashRound(3.5, 5)).toThrow(RangeError);
+    for (const step of [0, -1, 2.5]) {
+      expect(() => cashRound(3, step)).toThrow(RangeError);
+    }
+  });
 });
