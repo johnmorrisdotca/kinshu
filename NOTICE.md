@@ -14,6 +14,8 @@ are written for this package and cite the page they were checked against.
 | Notes and coins by year, including Canada's retired bills and US high denominations | Written for this package from the page named on each row, checked 2026-11-20. A currency with no such page keeps only the issuer's current list, and a past year does not assume it. | MIT |
 | Notes, coins and the everyday amount for CAD, USD, JPY, GBP, EUR, THB, KRW and CNY | Written for this package from the central-bank page named on each cash file, checked 2026-11-20 | MIT |
 | El Salvador's bitcoin row | Decreto Legislativo No. 199, 29 January 2025, Diario Oficial 30 January 2025, as published by the Salvadoran courts | A citation. The row is MIT. |
+| World map in the demo screenshots | `@johnmorrisdotca/chizu` 1.5.1, Natural Earth 5.1.2 admin-0 countries at 1:110m | Public domain. Chizu's renderer is MIT. |
+| Canada and El Salvador flags in the demo screenshots | `@johnmorrisdotca/hata` 1.7.2, `flag-icons` 7.5.0 4:3 drawings for `CA` and `SV` | MIT, copyright © 2013 Panayiotis Lipiridis. See the terms in [LICENSE](LICENSE). |
 
 ## Unicode CLDR
 

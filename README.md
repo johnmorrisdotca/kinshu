@@ -27,3 +27,26 @@ symbol, exponent and tender places, and `cashBreakdown` returns null until that 
 
 Bitcoin is `kinshu/bitcoin`. A country is listed only when a primary source has been read.
 El Salvador's 2025 decree is the first row. The rest are not guessed.
+
+## Development / 開発
+
+Use Node.js 24 and pnpm 10.34.10. `pnpm check` runs `pnpm lint` (Biome), `pnpm typecheck`
+(strict TypeScript), `pnpm build`, and `pnpm test --coverage` (Vitest with V8 coverage floors).
+Public CI also runs the demo's Playwright smoke tests, Chromium screenshots, and axe scans.
+
+Node.js 24 と pnpm 10.34.10 を使います。`pnpm check` は `pnpm lint`（Biome）、`pnpm typecheck`
+（TypeScript の厳密な型チェック）、`pnpm build`、`pnpm test --coverage`（V8 カバレッジの下限を設定した
+Vitest）を実行します。公開 CI では、デモに対する
+Playwright のスモークテスト、Chromium のスクリーンショット比較、axe のアクセシビリティ検査も実行します。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm check
+KINSHU_TEST_PORT=7895 pnpm test:demo
+```
+
+Run screenshot comparisons in the Linux Chromium image used by CI. For manual preview, run
+`pnpm site --port 7895` and open `http://127.0.0.1:7895/site/`. Use 7896 if 7895 is busy.
+
+スクリーンショットの比較には、CI と同じ Linux 版 Chromium イメージを使います。手動で確認するには
+`pnpm site --port 7895` を実行し、`http://127.0.0.1:7895/site/` を開きます。7895 が使用中の場合は 7896 を使います。

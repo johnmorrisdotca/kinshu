@@ -1,4 +1,12 @@
 import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import process from "node:process";
+
+const [flag, port, ...extra] = process.argv.slice(2);
+if (flag !== undefined && (flag !== "--port" || (port !== "7895" && port !== "7896") || extra.length > 0)) {
+  throw new Error("Usage: pnpm site [--port 7895|7896]");
+}
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
@@ -50,7 +58,7 @@ const html = `<!doctype html>
     .pieces li { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid #e4dccb; }
     .pieces .when { color: #5c564c; text-align: right; }
     .story { margin: 12px 0 0; }
-    chizu-map { display: block; width: 100%; height: 360px; margin: 0 0 16px; background: #fff; border: 1px solid #e4dccb; }
+    chizu-map { display: block; width: 100%; margin: 0 0 16px; background: #fff; border: 1px solid #e4dccb; }
     .note { color: #5c564c; }
     @media (max-width: 640px) {
       .mast h2 { font-size: 26px; }
@@ -72,3 +80,26 @@ const html = `<!doctype html>
 
 writeFileSync("site/index.html", html);
 console.log("wrote site/");
+
+if (port !== undefined) {
+  const host = "127.0.0.1";
+  const vendorModule = /^\/node_modules\/@johnmorrisdotca\/(chizu|hata|kuni)\/dist\/(?:[\w-]+\/)*[\w-][\w.-]*\.js$/;
+  createServer(async (request, response) => {
+    const pathname = request.url?.split("?", 1)[0] ?? "";
+    const path = pathname === "/site/" ? "/site/index.html" : pathname;
+    const isHtml = path === "/site/index.html";
+    const isModule = path === "/site/main.js" || path === "/dist/index.js" || vendorModule.test(path);
+    if ((!isHtml && !isModule) || (request.method !== "GET" && request.method !== "HEAD")) {
+      response.writeHead(404).end();
+      return;
+    }
+
+    try {
+      const body = await readFile(new URL(`..${path}`, import.meta.url));
+      response.writeHead(200, { "Content-Type": isHtml ? "text/html; charset=utf-8" : "text/javascript; charset=utf-8" });
+      response.end(body);
+    } catch (error) {
+      response.writeHead(error.code === "ENOENT" ? 404 : 500).end();
+    }
+  }).listen(Number(port), host, () => console.log(`http://${host}:${port}/site/`));
+}
