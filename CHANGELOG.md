@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to this project are written here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-11
+
+### Added
+
+- Currency identity: code, name, symbol and minor-unit exponent for every current tender currency.
+- `tender` and `currenciesOf`: the places where each currency is legal tender, and the currencies of each place.
+- `cashBreakdown`: an amount split into notes and coins, with cash rounding, for the eight currencies with checked cash files.
+- History: `tenures`, `redenominations` and `issuesAt`, so a currency's notes and coins can be read for a given year.
+- `kinshu/minor`, `kinshu/parts` and `kinshu/breakdown` with no dataset, `kinshu/cash/<code>` per currency, and `kinshu/bitcoin` for places with a primary-source decree.
+
+[Unreleased]: https://github.com/johnmorrisdotca/kinshu/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/johnmorrisdotca/kinshu/releases/tag/v0.1.0
