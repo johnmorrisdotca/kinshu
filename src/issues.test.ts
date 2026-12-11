@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { assert, describe, expect, it } from "vitest";
 import { cashBreakdown } from "./index";
 import { issues, issuesAt, issueStanding } from "./issues";
 
@@ -6,13 +6,15 @@ describe("issues at a year", () => {
   it("shows Canada's 1 and 2 dollar notes in 1980 and not the coins that replaced them", () => {
     const notes = issuesAt("CAD", "1980").filter((issue) => issue.kind === "note");
     expect(notes.map((issue) => issue.minor)).toEqual([100, 200, 500, 1000, 2000, 2500, 5000, 10000, 50000, 100000]);
-    expect(issueStanding(notes.find((issue) => issue.minor === 100)!, "1980")).toBe("issued");
-    expect(issueStanding(notes.find((issue) => issue.minor === 2500)!, "1980")).toBe("tender");
-    expect(issueStanding(notes.find((issue) => issue.minor === 100000)!, "1980")).toBe("issued");
+    expect(notes.filter((issue) => [100, 2500, 100000].includes(issue.minor)).map((issue) => issueStanding(issue, "1980")))
+      .toEqual(["issued", "tender", "issued"]);
     const coins = issuesAt("CAD", "1980").filter((issue) => issue.kind === "coin").map((issue) => issue.name);
     expect(coins).toEqual(["1 cent coin"]);
-    expect(issueStanding(issues("CAD").find((issue) => issue.name === "1 dollar coin")!, "1980")).toBe("before");
-    expect(issueStanding(issues("CAD").find((issue) => issue.name === "2 dollar coin")!, "1980")).toBe("before");
+    const laterCoins = issues("CAD").filter((issue) => issue.name === "1 dollar coin" || issue.name === "2 dollar coin");
+    expect(laterCoins.map((issue) => [issue.name, issueStanding(issue, "1980")])).toEqual([
+      ["1 dollar coin", "before"],
+      ["2 dollar coin", "before"],
+    ]);
   });
 
   it("keeps the 1 dollar note and the loonie together in 1988", () => {
@@ -31,9 +33,12 @@ describe("issues at a year", () => {
     expect(live).toContain("2 dollar coin");
     expect(live).not.toContain("1,000 dollar note");
     const old = issues("CAD").find((issue) => issue.name === "1 dollar note");
-    expect(issueStanding(old!, "2026")).toBe("honoured");
-    expect(old?.note).toMatch(/1989/);
-    expect(issueStanding(issues("CAD").find((issue) => issue.name === "1 cent coin")!, "2026")).toBe("unknown");
+    assert.isDefined(old);
+    expect(issueStanding(old, "2026")).toBe("honoured");
+    expect(old.note).toMatch(/1989/);
+    const penny = issues("CAD").find((issue) => issue.name === "1 cent coin");
+    assert.isDefined(penny);
+    expect(issueStanding(penny, "2026")).toBe("unknown");
   });
 
   it("does not put the old notes into today's change", () => {
@@ -49,9 +54,11 @@ describe("issues at a year", () => {
     expect(now).toContain("1 dollar note");
     expect(now).toContain("2 dollar note");
     expect(now).toContain("500 dollar note");
-    expect(issueStanding(issues("USD").find((issue) => issue.name === "500 dollar note")!, "1944")).toBe("issued");
-    expect(issueStanding(issues("USD").find((issue) => issue.name === "500 dollar note")!, "1960")).toBe("tender");
-    expect(issueStanding(issues("USD").find((issue) => issue.name === "500 dollar note")!, "2026")).toBe("tender");
+    const old = issues("USD").find((issue) => issue.name === "500 dollar note");
+    assert.isDefined(old);
+    expect(issueStanding(old, "1944")).toBe("issued");
+    expect(issueStanding(old, "1960")).toBe("tender");
+    expect(issueStanding(old, "2026")).toBe("tender");
     expect(cashBreakdown(10000, "USD")?.pieces.some((piece) => piece.minor === 200)).toBe(false);
   });
 
