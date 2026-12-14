@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-15
+
 ### Added
 
 - `Currency.name.fr`: the French name of every current tender currency, in Canadian French.
@@ -20,5 +22,6 @@ All notable changes to this project are written here. The format follows
 - History: `tenures`, `redenominations` and `issuesAt`, so a currency's notes and coins can be read for a given year.
 - `kinshu/minor`, `kinshu/parts` and `kinshu/breakdown` with no dataset, `kinshu/cash/<code>` per currency, and `kinshu/bitcoin` for places with a primary-source decree.
 
-[Unreleased]: https://github.com/johnmorrisdotca/kinshu/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/kinshu/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/johnmorrisdotca/kinshu/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/johnmorrisdotca/kinshu/releases/tag/v0.1.0
