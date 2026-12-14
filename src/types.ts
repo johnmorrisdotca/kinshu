@@ -4,6 +4,7 @@ export type CurrencyRow = readonly [
   code: string,
   en: string,
   ja: string,
+  fr: string,
   symbol: string,
   exponent: number,
   cashStep: number,
@@ -13,6 +14,7 @@ export type CurrencyRow = readonly [
 export interface CurrencyName {
   en: string;
   ja: string;
+  fr: string;
 }
 
 export interface Currency {

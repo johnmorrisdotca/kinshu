@@ -10,6 +10,9 @@ describe("currencies", () => {
   it("covers every tender currency Kuni records, not only the first eight", () => {
     expect(currencies().length).toBeGreaterThan(100);
     expect(currency("JPY")?.name.en).toBe("Japanese Yen");
+    expect(currency("JPY")?.name.fr).toBe("yen japonais");
+    expect(currency("USD")?.name.fr).toBe("dollar américain");
+    expect(currency("CAD")?.name.fr).toBe("dollar canadien");
     expect(currency("JPY")?.exponent).toBe(0);
     expect(currency("BHD")?.exponent).toBe(3);
     expect(currency("nope")).toBeNull();
@@ -42,6 +45,7 @@ describe("currencies", () => {
       expect(isCurrencyCode(item.code.toLowerCase())).toBe(true);
       expect(item.name.en).not.toBe("");
       expect(item.name.ja).not.toBe("");
+      expect(item.name.fr).not.toBe("");
       for (const place of item.tender) {
         expect(currenciesOf(place), `${place} / ${item.code}`).toContain(item.code);
       }

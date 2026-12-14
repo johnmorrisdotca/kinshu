@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `Currency.name.fr`: the French name of every current tender currency, in Canadian French.
+
 ## [0.1.0] - 2026-12-11
 
 ### Added

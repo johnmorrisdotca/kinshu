@@ -1,9 +1,9 @@
 # Kinshu 金種
 
 Currency identity, minor units, a cash breakdown, and the places each currency is legal tender.
-Zero dependencies. The demo draws the map with [Chizu](https://github.com/johnmorrisdotca/chizu)
-and the flags with [Hata](https://github.com/johnmorrisdotca/hata). Country names come from
-[Kuni](https://github.com/johnmorrisdotca/kuni).
+Zero dependencies. Currency names are in English, Japanese and French. The demo draws the map
+with [Chizu](https://github.com/johnmorrisdotca/chizu) and the flags with
+[Hata](https://github.com/johnmorrisdotca/hata). Country names come from [Kuni](https://github.com/johnmorrisdotca/kuni).
 
 ```ts
 import { cashBreakdown, currenciesOf, issuesAt, redenominations, tender, tenures } from "@johnmorrisdotca/kinshu";
