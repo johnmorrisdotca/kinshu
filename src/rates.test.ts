@@ -157,6 +157,21 @@ describe("reconcileRates", () => {
     expect(result.snapshots).toEqual([{ source: rateSources.primary, quoteCurrency: "CAD", observedDate: "2026-12-10", observedAt: Date.parse("2026-12-10T22:00:00Z"), rateScaled: 143_000_000 }]);
   });
 
+  it("lets the backup stand in for a currency the Bank left out of a day it printed, and keeps the Bank's other currencies", () => {
+    const primary = days([["2026-12-10", [["CAD", 143_000_000]]]]);
+    const backup = days([["2026-12-10", [["CAD", 143_000_000], ["JPY", 16_000_000_000]]]]);
+    const result = reconcileRates({ primary, backup }, now);
+    expect(result.snapshots.map((row) => [row.source, row.quoteCurrency])).toEqual([[rateSources.primary, "CAD"], [rateSources.backup, "JPY"]]);
+    expect(result.checks.at(-1)).toEqual({ quoteCurrency: "JPY", observedDate: "2026-12-10", primaryRateScaled: null, backupRateScaled: 16_000_000_000, status: "primary_missing" });
+  });
+
+  it("measures the Bank's last day for each currency on its own", () => {
+    const primary = days([["2026-12-09", [["CAD", 143_000_000], ["JPY", 16_000_000_000]]], ["2026-12-10", [["CAD", 143_000_000]]]]);
+    const backup = days([["2026-12-11", [["CAD", 143_000_000], ["JPY", 16_000_000_000]]]]);
+    const result = reconcileRates({ primary, backup }, now);
+    expect(result.snapshots.filter((row) => row.source === rateSources.backup).map((row) => [row.quoteCurrency, row.observedDate])).toEqual([["CAD", "2026-12-11"], ["JPY", "2026-12-11"]]);
+  });
+
   it("keeps the Bank's rate when there is no backup for that day", () => {
     const result = reconcileRates({ primary: days([["2026-12-10", [["CAD", 143_000_000]]]]), backup: days([["2026-12-09", [["CAD", 143_000_000]]]]) }, now);
     expect(result.checks).toEqual([]);

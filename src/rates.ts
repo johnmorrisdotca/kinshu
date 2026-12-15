@@ -156,14 +156,16 @@ export function completeDays(days: RateDays, codes: readonly string[]): RateDays
 /**
  * Checks the Bank of Canada against the European Central Bank. A rate the two sources agree on within the tolerance
  * becomes a snapshot of the Bank of Canada at its assumed release time. A rate they disagree on is flagged and kept out.
- * On weekdays after the Bank's last day, the European Central Bank's rates stand in.
+ * For each currency, the European Central Bank's rate stands in on weekdays after the Bank's last day for that currency,
+ * and on any day the Bank printed without that currency.
  */
 export function reconcileRates(fetched: { primary: RateDays | null; backup: RateDays | null }, now = Date.now()) {
   const snapshots: RateSnapshot[] = [];
   const checks: RateCheck[] = [];
   const primaryDates = [...(fetched.primary?.keys() ?? [])].sort();
   const backupDates = [...(fetched.backup?.keys() ?? [])].filter(isWeekday).sort();
-  const lastPrimary = primaryDates[primaryDates.length - 1] ?? "";
+  const lastPrimary = new Map<string, string>();
+  for (const date of primaryDates) for (const code of fetched.primary!.get(date)!.keys()) lastPrimary.set(code, date);
   primaryDates.forEach((date) => {
     for (const [code, rate] of fetched.primary!.get(date)!) {
       const other = fetched.backup?.get(date)?.get(code);
@@ -173,8 +175,9 @@ export function reconcileRates(fetched: { primary: RateDays | null; backup: Rate
     }
   });
   backupDates.forEach((date) => {
-    if (date <= lastPrimary) return;
+    const printed = fetched.primary?.get(date);
     for (const [code, rate] of fetched.backup!.get(date)!) {
+      if (printed?.has(code) || (!printed && date <= (lastPrimary.get(code) ?? ""))) continue;
       checks.push({ quoteCurrency: code, observedDate: date, primaryRateScaled: null, backupRateScaled: rate, status: "primary_missing" });
       snapshots.push({ source: rateSources.backup, quoteCurrency: code, observedDate: date, observedAt: observedAtFor(rateSources.backup, date, now), rateScaled: rate });
     }
