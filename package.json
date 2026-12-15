@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/kinshu",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Kinshu 金種 — currency identity, minor units, cash breakdown, and the places each currency is legal tender. Zero dependencies.",
   "keywords": ["currency", "iso-4217", "cash", "denominations", "money", "typescript"],
   "license": "MIT",
