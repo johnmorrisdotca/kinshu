@@ -50,6 +50,10 @@
       "import": { "types": "./dist/history.d.ts", "default": "./dist/history.js" },
       "require": { "types": "./dist/history.d.cts", "default": "./dist/history.cjs" }
     },
+    "./rates": {
+      "import": { "types": "./dist/rates.d.ts", "default": "./dist/rates.js" },
+      "require": { "types": "./dist/rates.d.cts", "default": "./dist/rates.cjs" }
+    },
     "./cash/cad": {
       "import": { "types": "./dist/cash/cad.d.ts", "default": "./dist/cash/cad.js" },
       "require": { "types": "./dist/cash/cad.d.cts", "default": "./dist/cash/cad.cjs" }

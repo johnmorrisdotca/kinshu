@@ -25,6 +25,28 @@ issuesAt("CAD", "2026"); // those notes are no longer legal tender
 Eight currencies have checked cash files. Every other current tender currency has its name,
 symbol, exponent and tender places, and `cashBreakdown` returns null until that cash file is checked.
 
+Exchange rates are `kinshu/rates`. It reads the Bank of Canada's daily averages and the European
+Central Bank's euro rates, checks one against the other, and does the cross-rate maths. It has no
+dependencies and does no network work of its own: you pass the `fetcher` (and, if you want a size
+limit, a `read`), so timeouts and caching stay yours.
+
+```ts
+import { fetchRates, reconcileRates } from "@johnmorrisdotca/kinshu/rates";
+
+const pair = { base: "USD", quotes: ["CAD", "JPY", "GBP", "HKD"] };
+const fetched = await fetchRates({ from: "2026-12-01", to: "2026-12-13" }, pair, {
+  fetcher: (url, init) => fetch(url, { ...init, signal: AbortSignal.timeout(20_000) }),
+});
+const { snapshots, checks } = reconcileRates(fetched);
+// snapshots: the Bank's rate, as units per US dollar times 10^8, at its assumed release time,
+//            unless the two sources differ by more than 2%
+// checks: agree, differ, or primary_missing (the ECB's weekday rate stands in)
+```
+
+`bankOfCanadaCadPer` gives the Bank's raw Canadian dollars per unit for any list of codes, and
+`completeDays` keeps the days that have every code. The Bank asks to be named as the source
+(https://www.bankofcanada.ca/terms/).
+
 Bitcoin is `kinshu/bitcoin`. A country is listed only when a primary source has been read.
 El Salvador's 2025 decree is the first row. The rest are not guessed.
 

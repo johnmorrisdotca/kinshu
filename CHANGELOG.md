@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `kinshu/rates`: the Bank of Canada's daily averages and the European Central Bank's euro rates, read for any base and quote currencies, with the two-source check (`reconcileRates`) and cross-rate maths. The caller passes the fetcher, so there are no dependencies and no network work of its own.
+
 ## [0.2.0] - 2026-12-15
 
 ### Added

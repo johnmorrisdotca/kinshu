@@ -21,6 +21,7 @@ export default defineConfig({
     places: "src/places.ts",
     bitcoin: "src/bitcoin.ts",
     history: "src/history.ts",
+    rates: "src/rates.ts",
     "cash/cad": "src/cash/cad.ts",
     "cash/usd": "src/cash/usd.ts",
     "cash/jpy": "src/cash/jpy.ts",
