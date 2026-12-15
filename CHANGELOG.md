@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-15
+
 ### Added
 
 - `kinshu/rates`: the Bank of Canada's daily averages and the European Central Bank's euro rates, read for any base and quote currencies, with the two-source check (`reconcileRates`) and cross-rate maths. The caller passes the fetcher, so there are no dependencies and no network work of its own.
@@ -26,6 +28,7 @@ All notable changes to this project are written here. The format follows
 - History: `tenures`, `redenominations` and `issuesAt`, so a currency's notes and coins can be read for a given year.
 - `kinshu/minor`, `kinshu/parts` and `kinshu/breakdown` with no dataset, `kinshu/cash/<code>` per currency, and `kinshu/bitcoin` for places with a primary-source decree.
 
-[Unreleased]: https://github.com/johnmorrisdotca/kinshu/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/kinshu/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/johnmorrisdotca/kinshu/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/johnmorrisdotca/kinshu/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/johnmorrisdotca/kinshu/releases/tag/v0.1.0
