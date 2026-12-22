@@ -44,9 +44,9 @@ function wordsOf(fields: readonly string[]): string[] {
 }
 
 function makeIndex(): SearchEntry[] {
-  const tagWords = Object.fromEntries(TAGS.map(({ id, en, ja, fr, reading, search }) => [
+  const tagWords = Object.fromEntries<readonly string[]>(TAGS.map(({ id, en, ja, fr, reading, search }) => [
     id, wordsOf([id, en, ja, fr, reading, ...search.en, ...search.ja, ...search.fr]),
-  ])) as Readonly<Record<CurrencyTagId, readonly string[]>>;
+  ]));
   const displayNames = ["en", "ja", "fr"].map((locale) => new Intl.DisplayNames(locale, { type: "currency" }));
   const names = new Map<string, readonly string[]>();
   const namesOf = (code: string): readonly string[] => {
@@ -64,7 +64,7 @@ function makeIndex(): SearchEntry[] {
     codes: readonly string[],
     countries: readonly string[],
     labels: readonly string[],
-    fields: readonly (string | null)[] = [],
+    fields: readonly (string | null)[],
   ): SearchEntry => ({
     match, codes, countries,
     exact: [...codes, ...labels].map(normalize),
