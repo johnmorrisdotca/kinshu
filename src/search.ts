@@ -35,6 +35,7 @@ function normalize(text: string): string {
   return text.normalize("NFKC").toLowerCase().normalize("NFD")
     .replace(/(\p{Script=Latin})\p{Mark}+/gu, "$1").normalize("NFC")
     .replace(/[ァ-ヶ]/g, (kana) => String.fromCharCode(kana.charCodeAt(0) - 0x60))
+    .replace(/(\d),(?=\d{3}(?:\D|$))/g, "$1")
     .replace(/[\p{P}\s]+/gu, " ").trim();
 }
 
