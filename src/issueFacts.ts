@@ -1,3 +1,4 @@
+import { denominationTags } from "./tags";
 import type { Issue } from "./types";
 
 const checked = "2026-11-20";
@@ -13,8 +14,8 @@ const US_NOTES = "https://www.bep.gov/system/files/2022-02/currency-notes-508.pd
 const SERIES =
   "This row is the denomination, not each redesign. The Bank of Canada art book describes the 1935 portraits; later series changed them and are not listed one by one.";
 
-function row(issue: Issue): Issue {
-  return issue;
+function row(issue: Omit<Issue, "tags">): Issue {
+  return { ...issue, tags: denominationTags(issue.kind, issue.tenderTo !== null) };
 }
 
 function canadaNote(

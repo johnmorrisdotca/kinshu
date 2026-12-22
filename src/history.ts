@@ -2,16 +2,19 @@ import { TENURE_ROWS } from "./data/tenures.data";
 import { NOTE_CENSUSES, REDENOMINATIONS, WITHDRAWN } from "./historyFacts";
 import type { NoteCensus, Redenomination, Tenure, WithdrawnCash } from "./types";
 
+const LIST: readonly Tenure[] = TENURE_ROWS.map(([country, code, from, to, tender, tags]) => ({
+  country, code, from, to, tender, tags,
+}));
 const BY_COUNTRY = new Map<string, Tenure[]>();
-for (const [country, code, from, to, tender] of TENURE_ROWS) {
-  const list = BY_COUNTRY.get(country) ?? [];
-  list.push({ country, code, from, to, tender });
-  BY_COUNTRY.set(country, list);
+for (const tenure of LIST) {
+  const list = BY_COUNTRY.get(tenure.country) ?? [];
+  list.push(tenure);
+  BY_COUNTRY.set(tenure.country, list);
 }
 
-/** Every spell CLDR records for this country, oldest first. */
-export function tenures(country: string): readonly Tenure[] {
-  return BY_COUNTRY.get(country.toUpperCase()) ?? [];
+/** Every spell CLDR records for a country, oldest first. Omit the country for all spells. */
+export function tenures(country?: string): readonly Tenure[] {
+  return country === undefined ? LIST : (BY_COUNTRY.get(country.toUpperCase()) ?? []);
 }
 
 /** Tender spells that have an end date. */

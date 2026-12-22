@@ -1,3 +1,5 @@
+import type { PieceKind } from "./types";
+
 interface TagNames {
   readonly en: string;
   readonly ja: string;
@@ -53,4 +55,10 @@ export function expandTags(ids: readonly CurrencyTagId[]): readonly CurrencyTagI
     }
   }
   return [...tags].sort();
+}
+
+export function denominationTags(kind: PieceKind, withdrawn: boolean): readonly CurrencyTagId[] {
+  const ids: CurrencyTagId[] = [kind === "coin" ? "coin" : "banknote"];
+  if (withdrawn) ids.push("withdrawn-issue");
+  return expandTags(ids);
 }

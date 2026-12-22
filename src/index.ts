@@ -14,6 +14,8 @@ export { issueStanding, issues, issuesAt } from "./issues";
 export { cashRound, fromMinor, toMinor } from "./minor";
 export { parts } from "./parts";
 export { accepted, currenciesOf, tender } from "./places";
+export { currencyFacets, type CurrencyRecordMatch, type CurrencySearchOptions, findCurrencyRecords } from "./search";
+export { type CurrencyTag, type CurrencyTagId, TAGS } from "./tags";
 export type {
   AcceptedPlace,
   BitcoinLaw,
