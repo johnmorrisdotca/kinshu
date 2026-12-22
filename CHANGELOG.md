@@ -12,6 +12,10 @@ All notable changes to this project are written here. The format follows
 
 - English, Japanese and French tags and catalogue search for currencies, tender tenures, cash issues, withdrawals and redenominations.
 
+### Documentation
+
+- The README is in English and Japanese.
+
 ## [0.3.1] - 2026-12-15
 
 ### Fixed
