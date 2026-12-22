@@ -37,7 +37,7 @@ export type {
   WithdrawnCash,
 } from "./types";
 
-export const VERSION = "0.3.1";
+export const VERSION = "0.4.0";
 
 function piecesOf(cash: CashSet): Piece[] {
   return [
