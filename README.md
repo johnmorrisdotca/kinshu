@@ -50,6 +50,33 @@ const { snapshots, checks } = reconcileRates(fetched);
 Bitcoin is `kinshu/bitcoin`. A country is listed only when a primary source has been read.
 El Salvador's 2025 decree is the first row. The rest are not guessed.
 
+## Find currencies and cash by kind
+
+`TAGS` lists the tag IDs, names and search words in English, Japanese and French. Currency,
+tenure, issue, withdrawal and redenomination records carry their tag IDs, including broader tags.
+`findCurrencyRecords` accepts those IDs, names and search words alongside currency codes, names
+and denominations. Each result has a `kind` and the matching `record`.
+
+```ts
+import { currencyFacets, findCurrencyRecords } from "@johnmorrisdotca/kinshu";
+
+findCurrencyRecords("shared currencies", { kind: "currency" }); // includes EUR and USD
+findCurrencyRecords("cash rounding", { code: "CAD" }); // Canada's cash rounding
+findCurrencyRecords("旧通貨", { country: "FR" }); // former tender, including the French franc
+
+const canadianCash = findCurrencyRecords("", { kind: "issue", code: "CAD", tag: ["coin", "banknote"] });
+currencyFacets(canadianCash).tags; // counts by tag, including broader tags
+```
+
+Blank text browses all records allowed by the filters. A tag list matches any listed ID.
+The country filter uses recorded tender places and the country on history records. Issues carry
+a currency code. For the notes and coins valid on a particular date, use `issuesAt`.
+
+Shared tender means the current currency is legal tender in more than one listed place.
+Territorial tender means at least one listed place is a territory or special region in Kuni.
+Cash rounding and minor-unit tags use CLDR's cash step and exponent. A withdrawn issue has
+a recorded end to its legal tender.
+
 ## Development / 開発
 
 Use Node.js 24 and pnpm 10.34.10. `pnpm check` runs `pnpm lint` (Biome), `pnpm typecheck`

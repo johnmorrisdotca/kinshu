@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- English, Japanese and French tags and catalogue search for currencies, tender tenures, cash issues, withdrawals and redenominations.
+
 ## [0.3.1] - 2026-12-15
 
 ### Fixed
