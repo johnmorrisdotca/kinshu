@@ -14,6 +14,8 @@ export { issueStanding, issues, issuesAt } from "./issues";
 export { cashRound, fromMinor, toMinor } from "./minor";
 export { parts } from "./parts";
 export { accepted, currenciesOf, tender } from "./places";
+export { currencyFacets, type CurrencyRecordMatch, type CurrencySearchOptions, findCurrencyRecords } from "./search";
+export { type CurrencyTag, type CurrencyTagId, TAGS } from "./tags";
 export type {
   AcceptedPlace,
   BitcoinLaw,
@@ -35,7 +37,7 @@ export type {
   WithdrawnCash,
 } from "./types";
 
-export const VERSION = "0.3.1";
+export const VERSION = "0.4.0";
 
 function piecesOf(cash: CashSet): Piece[] {
   return [

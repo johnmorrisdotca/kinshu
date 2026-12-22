@@ -6,6 +6,16 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-22
+
+### Added
+
+- English, Japanese and French tags and catalogue search for currencies, tender tenures, cash issues, withdrawals and redenominations.
+
+### Documentation
+
+- The README is in English and Japanese.
+
 ## [0.3.1] - 2026-12-15
 
 ### Fixed
@@ -34,7 +44,8 @@ All notable changes to this project are written here. The format follows
 - History: `tenures`, `redenominations` and `issuesAt`, so a currency's notes and coins can be read for a given year.
 - `kinshu/minor`, `kinshu/parts` and `kinshu/breakdown` with no dataset, `kinshu/cash/<code>` per currency, and `kinshu/bitcoin` for places with a primary-source decree.
 
-[Unreleased]: https://github.com/johnmorrisdotca/kinshu/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/kinshu/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/johnmorrisdotca/kinshu/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/johnmorrisdotca/kinshu/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/johnmorrisdotca/kinshu/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/johnmorrisdotca/kinshu/compare/v0.1.0...v0.2.0

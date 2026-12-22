@@ -1,3 +1,5 @@
+import type { CurrencyTagId } from "./tags";
+
 // A generated currency is a short row, the same way Kuni stores a country, so the file stays data.
 
 export type CurrencyRow = readonly [
@@ -9,6 +11,7 @@ export type CurrencyRow = readonly [
   exponent: number,
   cashStep: number,
   tender: readonly string[],
+  tags: readonly CurrencyTagId[],
 ];
 
 export interface CurrencyName {
@@ -30,6 +33,7 @@ export interface Currency {
   cashStep: number;
   /** Alpha-2 codes of the places where this is legal tender now. */
   tender: readonly string[];
+  readonly tags: readonly CurrencyTagId[];
 }
 
 export type PieceKind = "note" | "coin";
@@ -89,6 +93,8 @@ export type TenureRow = readonly [
   tender: boolean,
 ];
 
+export type TaggedTenureRow = readonly [...TenureRow, tags: readonly CurrencyTagId[]];
+
 export interface Tenure {
   country: string;
   code: string;
@@ -97,6 +103,7 @@ export interface Tenure {
   /** ISO date the spell ended, or null while CLDR still lists it. */
   to: string | null;
   tender: boolean;
+  readonly tags: readonly CurrencyTagId[];
 }
 
 export interface Redenomination {
@@ -109,6 +116,7 @@ export interface Redenomination {
   source: string;
   checked: string;
   note: string;
+  readonly tags: readonly CurrencyTagId[];
 }
 
 export interface WithdrawnCash {
@@ -121,6 +129,7 @@ export interface WithdrawnCash {
   source: string;
   checked: string;
   note: string;
+  readonly tags: readonly CurrencyTagId[];
 }
 
 export type IssueStanding = "before" | "issued" | "tender" | "honoured" | "ended" | "unknown" | "unlisted";
@@ -148,6 +157,7 @@ export interface Issue {
   source: string;
   checked: string;
   note: string;
+  readonly tags: readonly CurrencyTagId[];
 }
 
 export interface NoteCensus {

@@ -1,9 +1,11 @@
+import { denominationTags, expandTags } from "./tags";
 import type { NoteCensus, Redenomination, WithdrawnCash } from "./types";
 
 const EURO =
   "https://eur-lex.europa.eu/eli/reg/1998/2866/oj/eng";
 const EURO_NOTE =
   "Council Regulation (EC) No 2866/98 fixes this many units of the old currency as one euro from 1 January 1999. The date cash stopped is the country's CLDR tenure, not this regulation.";
+const REDENOMINATION_TAGS = expandTags(["redenomination"]);
 
 function euro(country: string, from: string, ratio: string): Redenomination {
   return {
@@ -15,6 +17,7 @@ function euro(country: string, from: string, ratio: string): Redenomination {
     source: EURO,
     checked: "2026-11-20",
     note: EURO_NOTE,
+    tags: REDENOMINATION_TAGS,
   };
 }
 
@@ -39,6 +42,7 @@ export const REDENOMINATIONS: readonly Redenomination[] = [
     source: "https://www.banxico.org.mx/banknotes-and-coins/demonetized-banknotes-and-coi.html",
     checked: "2026-11-20",
     note: "Banco de México says the peso unit in force until 31 December 1992 is worth one thousandth of its face value. Three zeros were removed for the unit that began on 1 January 1993.",
+    tags: REDENOMINATION_TAGS,
   },
   {
     country: "RO",
@@ -49,6 +53,7 @@ export const REDENOMINATIONS: readonly Redenomination[] = [
     source: "https://legislatie.just.ro/Public/DetaliiDocumentAfis/53757",
     checked: "2026-11-20",
     note: "Law 348/2004. On 1 July 2005, 10,000 old lei became 1 leu. Old notes and coins stayed cash until 31 December 2006. The leu did not become the euro.",
+    tags: REDENOMINATION_TAGS,
   },
 ];
 
@@ -62,6 +67,7 @@ export const WITHDRAWN: readonly WithdrawnCash[] = [
     source: "https://www.banxico.org.mx/banknotes-and-coins/demonetized-banknotes-and-coi.html",
     checked: "2026-11-20",
     note: "Banco de México: these notes of the unit in force until 31 December 1992 stopped being legal tender on 1 January 1996. Face value divided by 1,000.",
+    tags: denominationTags("note", true),
   },
   {
     country: "MX",
@@ -72,6 +78,7 @@ export const WITHDRAWN: readonly WithdrawnCash[] = [
     source: "https://www.banxico.org.mx/banknotes-and-coins/demonetized-banknotes-and-coi.html",
     checked: "2026-11-20",
     note: "Banco de México: these coins stopped being legal tender on 15 November 1995. Face value divided by 1,000.",
+    tags: denominationTags("coin", true),
   },
 ];
 

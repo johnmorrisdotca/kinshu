@@ -2,6 +2,7 @@ import { CASH } from "./cash/registry";
 import { currency } from "./currency";
 import { fromMinor } from "./minor";
 import { ISSUE_FACTS } from "./issueFacts";
+import { denominationTags } from "./tags";
 import type { Issue, IssueStanding, PieceKind } from "./types";
 
 const KNOWN = new Set(ISSUE_FACTS.map((issue) => `${issue.code}:${issue.kind}:${issue.minor}`));
@@ -32,6 +33,7 @@ function listedFromCash(): Issue[] {
         source: cash.source,
         checked: cash.checked,
         note: `The issuer listed this ${kind} on ${cash.checked}. That page does not give the year it began, so a past year does not assume it existed.`,
+        tags: denominationTags(kind, false),
       });
     };
     for (const minor of cash.notes) add(minor, "note");
@@ -70,7 +72,7 @@ function querySpan(on: string): { start: string; end: string } {
 }
 
 /** Where this denomination stood on a year (`1980`) or a day (`1980-07-01`). */
-export function issueStanding(issue: Issue, on: string): IssueStanding {
+export function issueStanding(issue: Omit<Issue, "tags">, on: string): IssueStanding {
   const span = querySpan(on);
   if (issue.asOf) {
     return span.end < `${issue.asOf.slice(0, 4)}-01-01` ? "unlisted" : "issued";
@@ -88,8 +90,9 @@ export function issueStanding(issue: Issue, on: string): IssueStanding {
   return "unknown";
 }
 
-/** Every recorded note and coin for this currency, including ones a past year must not assume. */
-export function issues(code: string): readonly Issue[] {
+/** Every recorded note and coin, including ones a past year must not assume. */
+export function issues(code?: string): readonly Issue[] {
+  if (code === undefined) return everyIssue();
   const key = code.toUpperCase();
   return everyIssue().filter((issue) => issue.code === key);
 }

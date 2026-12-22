@@ -1,8 +1,8 @@
 {
   "name": "@johnmorrisdotca/kinshu",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Kinshu 金種 — currency identity, minor units, cash breakdown, and the places each currency is legal tender. Zero dependencies.",
-  "keywords": ["currency", "iso-4217", "cash", "denominations", "money", "typescript"],
+  "keywords": ["currency", "iso-4217", "cash", "denominations", "money", "typescript", "currency-code", "currency-symbol", "currency-names", "minor-units", "cash-breakdown", "change-calculator", "coins", "banknotes", "legal-tender", "cash-rounding", "exchange-rates", "cross-rates", "currency-history", "redenomination", "demonetization", "bitcoin", "cldr", "i18n", "japanese", "french", "zero-dependencies", "yen", "dollar", "euro", "pound", "通貨", "お金", "金種", "硬貨", "紙幣", "為替レート"],
   "license": "MIT",
   "author": "John Morris",
   "repository": {

@@ -29,7 +29,9 @@ describe("tenures", () => {
   });
 
   it("uses the Bank of Japan's own count and does not treat a stopped issue as invalid", () => {
-    expect(tenures("JP")).toEqual([{ country: "JP", code: "JPY", from: "1871-06-01", to: null, tender: true }]);
+    expect(tenures("JP")).toEqual([{
+      country: "JP", code: "JPY", from: "1871-06-01", to: null, tender: true, tags: ["currency", "current-tender"],
+    }]);
     const census = noteCensus("JP");
     expect(census).toMatchObject({ issued: 56, valid: 25, withdrawn: 31 });
     expect(census && census.valid + census.withdrawn).toBe(census?.issued);
