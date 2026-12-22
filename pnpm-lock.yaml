@@ -15,11 +15,11 @@ importers:
         specifier: 2.6.10
         version: 2.6.10
       '@johnmorrisdotca/chizu':
-        specifier: 2.3.0
-        version: 2.3.0(@johnmorrisdotca/kuni@1.22.0)
+        specifier: 2.4.0
+        version: 2.4.0(@johnmorrisdotca/kuni@1.22.0)
       '@johnmorrisdotca/hata':
-        specifier: 1.36.0
-        version: 1.36.0
+        specifier: 1.37.0
+        version: 1.37.0
       '@johnmorrisdotca/kuni':
         specifier: 1.22.0
         version: 1.22.0
@@ -305,8 +305,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@johnmorrisdotca/chizu@2.3.0':
-    resolution: {integrity: sha512-PGNCYIlAwC4dOcY/eX8fYYOLJPVAnlbld9hYPrhLK6+5HBlrrVPlDWaka9SN14H5T6Qit2mOSzznsWXakxpVnQ==}
+  '@johnmorrisdotca/chizu@2.4.0':
+    resolution: {integrity: sha512-x0j/w9nuLHUHsEVavo2jho+Z6gmDxwIk7yffWdkALZq9LmKxg2ywN9+1VTwXp7KOTt65mnStSkyI1dgrXrtEVA==}
     engines: {node: '>=22'}
     peerDependencies:
       '@johnmorrisdotca/kuni': '>=1.6.0'
@@ -314,8 +314,8 @@ packages:
       '@johnmorrisdotca/kuni':
         optional: true
 
-  '@johnmorrisdotca/hata@1.36.0':
-    resolution: {integrity: sha512-ve2fMbTniLPOCrTmJYkdEAEz9Yrf/yMBl4Fy/ZuNGQl5Z03Em2Soi8K/GXZoGu2+PDW12lva1PYdgINurQdZ2Q==}
+  '@johnmorrisdotca/hata@1.37.0':
+    resolution: {integrity: sha512-8I3ak7C/kDiV1256iFYdbvLL0DQos5YzmtqorCUhHGY0yFBfo8qiUzdaUGmGWW3pZ5W9DS+Ajf1W6ERb9mdLjw==}
     engines: {node: '>=24'}
     peerDependencies:
       react: '>=18'
@@ -1308,11 +1308,11 @@ snapshots:
   '@esbuild/win32-x64@0.27.7':
     optional: true
 
-  '@johnmorrisdotca/chizu@2.3.0(@johnmorrisdotca/kuni@1.22.0)':
+  '@johnmorrisdotca/chizu@2.4.0(@johnmorrisdotca/kuni@1.22.0)':
     optionalDependencies:
       '@johnmorrisdotca/kuni': 1.22.0
 
-  '@johnmorrisdotca/hata@1.36.0': {}
+  '@johnmorrisdotca/hata@1.37.0': {}
 
   '@johnmorrisdotca/kuni@1.22.0': {}
 
