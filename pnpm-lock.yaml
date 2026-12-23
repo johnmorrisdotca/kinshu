@@ -16,13 +16,13 @@ importers:
         version: 2.6.10
       '@johnmorrisdotca/chizu':
         specifier: 2.4.0
-        version: 2.4.0(@johnmorrisdotca/kuni@1.22.0)
+        version: 2.4.0(@johnmorrisdotca/kuni@1.23.0)
       '@johnmorrisdotca/hata':
         specifier: 1.37.0
         version: 1.37.0
       '@johnmorrisdotca/kuni':
-        specifier: 1.22.0
-        version: 1.22.0
+        specifier: 1.23.0
+        version: 1.23.0
       '@playwright/test':
         specifier: 1.65.2
         version: 1.65.2
@@ -329,8 +329,8 @@ packages:
       vue:
         optional: true
 
-  '@johnmorrisdotca/kuni@1.22.0':
-    resolution: {integrity: sha512-AiVOLGgP9RlGWoK394Ka/+OBGz2/n1xfCK/iR5IUxz/Tc/NVByhmxsYqQu0o1esJywJBPPzpkMqbh/3nl60hwg==}
+  '@johnmorrisdotca/kuni@1.23.0':
+    resolution: {integrity: sha512-LIVCHHW4L8sUrZTSLY1XTSxNV/RR0XTk2y31s+NiTxA83MIbDNjmTckls2zjHgX4/+4CeJNeY+OgYISkDjRjNA==}
     engines: {node: '>=24'}
 
   '@jridgewell/gen-mapping@0.3.13':
@@ -1308,13 +1308,13 @@ snapshots:
   '@esbuild/win32-x64@0.27.7':
     optional: true
 
-  '@johnmorrisdotca/chizu@2.4.0(@johnmorrisdotca/kuni@1.22.0)':
+  '@johnmorrisdotca/chizu@2.4.0(@johnmorrisdotca/kuni@1.23.0)':
     optionalDependencies:
-      '@johnmorrisdotca/kuni': 1.22.0
+      '@johnmorrisdotca/kuni': 1.23.0
 
   '@johnmorrisdotca/hata@1.37.0': {}
 
-  '@johnmorrisdotca/kuni@1.22.0': {}
+  '@johnmorrisdotca/kuni@1.23.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
