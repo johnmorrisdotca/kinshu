@@ -65,6 +65,9 @@ const html = `<!doctype html>
       .controls { margin-left: 0; width: 100%; justify-content: flex-start; }
       .controls label { width: 100%; }
     }
+    /* A control's words are a label, not text to select. Fields stay selectable. */
+    :where(button, summary, select, label, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="menuitem"], [role="option"], input[type="range"], input[type="checkbox"], input[type="radio"]) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    label :is(textarea, input:not([type="range"], [type="checkbox"], [type="radio"]), [contenteditable]) { -webkit-user-select: text; user-select: text; }
   </style>
 </head>
 <body>
