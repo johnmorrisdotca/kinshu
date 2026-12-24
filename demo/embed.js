@@ -1,8 +1,8 @@
 // The embed page: the cash breakdown or the map of the one currency its address names.
 import "@johnmorrisdotca/chizu/element/define";
-import { cashBreakdown, currency, fromMinor, isCurrencyCode, tender } from "@johnmorrisdotca/kinshu";
+import { cashBreakdown, currency, isCurrencyCode, tender } from "@johnmorrisdotca/kinshu";
 import { dressMap } from "./map.js";
-import { money } from "./money.js";
+import { cashAnswer } from "./money.js";
 import { SENTENCES, WORDS } from "./words.js";
 
 const asked = new URLSearchParams(location.search);
@@ -39,20 +39,9 @@ if (view === "map") {
   const broken = cashBreakdown(amount, code);
   if (broken === null) result.textContent = say.noCash(code, tender(code).length);
   else {
-    const { exponent } = item;
-    const digits = { minimumFractionDigits: exponent, maximumFractionDigits: exponent };
-    const paid = fromMinor(broken.cashMinor, exponent);
-    const cash = money(paid, code, digits);
-    result.textContent = amount === paid ? say.cash(cash) : say.rounded(money(amount, code, { ...digits, maximumFractionDigits: 6 }), cash);
-    for (const piece of broken.pieces) {
-      const row = document.createElement("li");
-      const name = document.createElement("span");
-      name.textContent = say.piece(say[piece.kind], fromMinor(piece.minor, exponent), code);
-      const count = document.createElement("strong");
-      count.textContent = `× ${piece.count}`;
-      row.append(name, count);
-      document.getElementById("money").append(row);
-    }
+    const { sentence, rows } = cashAnswer(say, amount, item, broken);
+    result.textContent = sentence;
+    document.getElementById("money").append(...rows);
   }
 }
 document.documentElement.dataset.ready = "true";

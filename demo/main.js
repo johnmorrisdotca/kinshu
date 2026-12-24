@@ -17,7 +17,7 @@ import {
   withdrawn,
 } from "@johnmorrisdotca/kinshu";
 import { dressMap } from "./map.js";
-import { money as amountText } from "./money.js";
+import { cashAnswer } from "./money.js";
 import { SENTENCES, WORDS } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
@@ -149,21 +149,18 @@ function renderCash(code) {
   if (focus) setHeading(placeName(focus), currencyName(code), focus);
   else setHeading(currencyName(code), say().legalIn(places.length), null);
   const value = Number(amount.value);
-  const broken = Number.isFinite(value) ? cashBreakdown(value, code) : null;
   money.replaceChildren();
-  if (broken === null) {
-    result.textContent = say().noCash(code, places.length);
-  } else {
-    const exponent = exponentOf(code);
-    const digits = { minimumFractionDigits: exponent, maximumFractionDigits: exponent };
-    const paid = fromMinor(broken.cashMinor, exponent);
-    const cash = amountText(paid, code, digits);
-    result.textContent = value === paid ? say().cash(cash) : say().rounded(amountText(value, code, { ...digits, maximumFractionDigits: 6 }), cash);
-    for (const piece of broken.pieces) {
-      const row = element("li");
-      row.append(element("span", say().piece(say()[piece.kind], fromMinor(piece.minor, exponent), code)), element("strong", `× ${piece.count}`));
-      money.append(row);
+  try {
+    const broken = cashBreakdown(value, code);
+    if (broken === null) result.textContent = say().noCash(code, places.length);
+    else {
+      const { sentence, rows } = cashAnswer(say(), value, { code, exponent: exponentOf(code) }, broken);
+      result.textContent = sentence;
+      money.append(...rows);
     }
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    result.textContent = say().tooLarge;
   }
   note.textContent = say().cashHint;
 }
