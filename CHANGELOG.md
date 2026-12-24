@@ -9,6 +9,7 @@ All notable changes to this project are written here. The format follows
 ### Added
 
 - A public demo and documentation site, with an embed page, code for script tags, modules, React, Vue, Svelte, Angular, Node and iframes, tested examples, and guides in English and Japanese.
+- A site map for search engines on the documentation site. / ドキュメントサイトに検索エンジン向けのサイトマップを追加しました。
 
 ### Fixed
 

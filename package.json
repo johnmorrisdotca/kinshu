@@ -2,7 +2,45 @@
   "name": "@johnmorrisdotca/kinshu",
   "version": "0.4.0",
   "description": "Kinshu 金種 — currency identity, minor units, cash breakdown, and the places each currency is legal tender. Zero dependencies.",
-  "keywords": ["currency", "iso-4217", "cash", "denominations", "money", "typescript", "currency-code", "currency-symbol", "currency-names", "minor-units", "cash-breakdown", "change-calculator", "coins", "banknotes", "legal-tender", "cash-rounding", "exchange-rates", "cross-rates", "currency-history", "redenomination", "demonetization", "bitcoin", "cldr", "i18n", "japanese", "french", "zero-dependencies", "yen", "dollar", "euro", "pound", "通貨", "お金", "金種", "硬貨", "紙幣", "為替レート"],
+  "keywords": [
+    "currency",
+    "iso-4217",
+    "cash",
+    "denominations",
+    "money",
+    "typescript",
+    "currency-code",
+    "currency-symbol",
+    "currency-names",
+    "minor-units",
+    "cash-breakdown",
+    "change-calculator",
+    "coins",
+    "banknotes",
+    "legal-tender",
+    "cash-rounding",
+    "exchange-rates",
+    "cross-rates",
+    "currency-history",
+    "redenomination",
+    "demonetization",
+    "bitcoin",
+    "cldr",
+    "i18n",
+    "japanese",
+    "french",
+    "zero-dependencies",
+    "yen",
+    "dollar",
+    "euro",
+    "pound",
+    "通貨",
+    "お金",
+    "金種",
+    "硬貨",
+    "紙幣",
+    "為替レート"
+  ],
   "license": "MIT",
   "author": "John Morris",
   "repository": {
@@ -20,77 +58,186 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./minor": {
-      "import": { "types": "./dist/minor.d.ts", "default": "./dist/minor.js" },
-      "require": { "types": "./dist/minor.d.cts", "default": "./dist/minor.cjs" }
+      "import": {
+        "types": "./dist/minor.d.ts",
+        "default": "./dist/minor.js"
+      },
+      "require": {
+        "types": "./dist/minor.d.cts",
+        "default": "./dist/minor.cjs"
+      }
     },
     "./parts": {
-      "import": { "types": "./dist/parts.d.ts", "default": "./dist/parts.js" },
-      "require": { "types": "./dist/parts.d.cts", "default": "./dist/parts.cjs" }
+      "import": {
+        "types": "./dist/parts.d.ts",
+        "default": "./dist/parts.js"
+      },
+      "require": {
+        "types": "./dist/parts.d.cts",
+        "default": "./dist/parts.cjs"
+      }
     },
     "./breakdown": {
-      "import": { "types": "./dist/breakdown.d.ts", "default": "./dist/breakdown.js" },
-      "require": { "types": "./dist/breakdown.d.cts", "default": "./dist/breakdown.cjs" }
+      "import": {
+        "types": "./dist/breakdown.d.ts",
+        "default": "./dist/breakdown.js"
+      },
+      "require": {
+        "types": "./dist/breakdown.d.cts",
+        "default": "./dist/breakdown.cjs"
+      }
     },
     "./currency": {
-      "import": { "types": "./dist/currency.d.ts", "default": "./dist/currency.js" },
-      "require": { "types": "./dist/currency.d.cts", "default": "./dist/currency.cjs" }
+      "import": {
+        "types": "./dist/currency.d.ts",
+        "default": "./dist/currency.js"
+      },
+      "require": {
+        "types": "./dist/currency.d.cts",
+        "default": "./dist/currency.cjs"
+      }
     },
     "./places": {
-      "import": { "types": "./dist/places.d.ts", "default": "./dist/places.js" },
-      "require": { "types": "./dist/places.d.cts", "default": "./dist/places.cjs" }
+      "import": {
+        "types": "./dist/places.d.ts",
+        "default": "./dist/places.js"
+      },
+      "require": {
+        "types": "./dist/places.d.cts",
+        "default": "./dist/places.cjs"
+      }
     },
     "./bitcoin": {
-      "import": { "types": "./dist/bitcoin.d.ts", "default": "./dist/bitcoin.js" },
-      "require": { "types": "./dist/bitcoin.d.cts", "default": "./dist/bitcoin.cjs" }
+      "import": {
+        "types": "./dist/bitcoin.d.ts",
+        "default": "./dist/bitcoin.js"
+      },
+      "require": {
+        "types": "./dist/bitcoin.d.cts",
+        "default": "./dist/bitcoin.cjs"
+      }
     },
     "./history": {
-      "import": { "types": "./dist/history.d.ts", "default": "./dist/history.js" },
-      "require": { "types": "./dist/history.d.cts", "default": "./dist/history.cjs" }
+      "import": {
+        "types": "./dist/history.d.ts",
+        "default": "./dist/history.js"
+      },
+      "require": {
+        "types": "./dist/history.d.cts",
+        "default": "./dist/history.cjs"
+      }
     },
     "./rates": {
-      "import": { "types": "./dist/rates.d.ts", "default": "./dist/rates.js" },
-      "require": { "types": "./dist/rates.d.cts", "default": "./dist/rates.cjs" }
+      "import": {
+        "types": "./dist/rates.d.ts",
+        "default": "./dist/rates.js"
+      },
+      "require": {
+        "types": "./dist/rates.d.cts",
+        "default": "./dist/rates.cjs"
+      }
     },
     "./cash/cad": {
-      "import": { "types": "./dist/cash/cad.d.ts", "default": "./dist/cash/cad.js" },
-      "require": { "types": "./dist/cash/cad.d.cts", "default": "./dist/cash/cad.cjs" }
+      "import": {
+        "types": "./dist/cash/cad.d.ts",
+        "default": "./dist/cash/cad.js"
+      },
+      "require": {
+        "types": "./dist/cash/cad.d.cts",
+        "default": "./dist/cash/cad.cjs"
+      }
     },
     "./cash/usd": {
-      "import": { "types": "./dist/cash/usd.d.ts", "default": "./dist/cash/usd.js" },
-      "require": { "types": "./dist/cash/usd.d.cts", "default": "./dist/cash/usd.cjs" }
+      "import": {
+        "types": "./dist/cash/usd.d.ts",
+        "default": "./dist/cash/usd.js"
+      },
+      "require": {
+        "types": "./dist/cash/usd.d.cts",
+        "default": "./dist/cash/usd.cjs"
+      }
     },
     "./cash/jpy": {
-      "import": { "types": "./dist/cash/jpy.d.ts", "default": "./dist/cash/jpy.js" },
-      "require": { "types": "./dist/cash/jpy.d.cts", "default": "./dist/cash/jpy.cjs" }
+      "import": {
+        "types": "./dist/cash/jpy.d.ts",
+        "default": "./dist/cash/jpy.js"
+      },
+      "require": {
+        "types": "./dist/cash/jpy.d.cts",
+        "default": "./dist/cash/jpy.cjs"
+      }
     },
     "./cash/gbp": {
-      "import": { "types": "./dist/cash/gbp.d.ts", "default": "./dist/cash/gbp.js" },
-      "require": { "types": "./dist/cash/gbp.d.cts", "default": "./dist/cash/gbp.cjs" }
+      "import": {
+        "types": "./dist/cash/gbp.d.ts",
+        "default": "./dist/cash/gbp.js"
+      },
+      "require": {
+        "types": "./dist/cash/gbp.d.cts",
+        "default": "./dist/cash/gbp.cjs"
+      }
     },
     "./cash/eur": {
-      "import": { "types": "./dist/cash/eur.d.ts", "default": "./dist/cash/eur.js" },
-      "require": { "types": "./dist/cash/eur.d.cts", "default": "./dist/cash/eur.cjs" }
+      "import": {
+        "types": "./dist/cash/eur.d.ts",
+        "default": "./dist/cash/eur.js"
+      },
+      "require": {
+        "types": "./dist/cash/eur.d.cts",
+        "default": "./dist/cash/eur.cjs"
+      }
     },
     "./cash/thb": {
-      "import": { "types": "./dist/cash/thb.d.ts", "default": "./dist/cash/thb.js" },
-      "require": { "types": "./dist/cash/thb.d.cts", "default": "./dist/cash/thb.cjs" }
+      "import": {
+        "types": "./dist/cash/thb.d.ts",
+        "default": "./dist/cash/thb.js"
+      },
+      "require": {
+        "types": "./dist/cash/thb.d.cts",
+        "default": "./dist/cash/thb.cjs"
+      }
     },
     "./cash/krw": {
-      "import": { "types": "./dist/cash/krw.d.ts", "default": "./dist/cash/krw.js" },
-      "require": { "types": "./dist/cash/krw.d.cts", "default": "./dist/cash/krw.cjs" }
+      "import": {
+        "types": "./dist/cash/krw.d.ts",
+        "default": "./dist/cash/krw.js"
+      },
+      "require": {
+        "types": "./dist/cash/krw.d.cts",
+        "default": "./dist/cash/krw.cjs"
+      }
     },
     "./cash/cny": {
-      "import": { "types": "./dist/cash/cny.d.ts", "default": "./dist/cash/cny.js" },
-      "require": { "types": "./dist/cash/cny.d.cts", "default": "./dist/cash/cny.cjs" }
+      "import": {
+        "types": "./dist/cash/cny.d.ts",
+        "default": "./dist/cash/cny.js"
+      },
+      "require": {
+        "types": "./dist/cash/cny.d.cts",
+        "default": "./dist/cash/cny.cjs"
+      }
     },
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md", "LICENSE", "NOTICE.md"],
-  "engines": { "node": ">=24" },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "data": "node scripts/build-data.mjs && node scripts/build-history.mjs",
     "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsup",
@@ -116,7 +263,7 @@
     "@biomejs/biome": "2.6.10",
     "@johnmorrisdotca/chizu": "2.4.0",
     "@johnmorrisdotca/hata": "1.37.0",
-    "@johnmorrisdotca/kazoku-ui": "^1.17.1",
+    "@johnmorrisdotca/kazoku-ui": "^1.18.0",
     "@johnmorrisdotca/kuni": "1.23.0",
     "@playwright/test": "1.65.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
@@ -139,6 +286,8 @@
     "webpack": "^5.112.2",
     "webpack-cli": "^7.3.1"
   },
-  "publishConfig": { "access": "public" },
+  "publishConfig": {
+    "access": "public"
+  },
   "packageManager": "pnpm@10.34.10"
 }
