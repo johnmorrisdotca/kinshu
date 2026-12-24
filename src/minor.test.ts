@@ -52,6 +52,12 @@ describe("minor, the digits as written", () => {
     expect(toMinor(amount, 2)).toBe(minor);
   });
 
+  it("rounds the largest amounts by their digits too", () => {
+    expect(toMinor(Number("471682455308.30005"), 4)).toBe(4716824553083001);
+    expect(toMinor(Number("-3894299772624.4004"), 3)).toBe(-3894299772624400);
+    expect(toMinor(Number("45035996273704.965"), 2)).toBe(4503599627370497);
+  });
+
   it("never answers minus zero", () => {
     expect(toMinor(-0.001, 2)).toBe(0);
     expect(toMinor(-0, 2)).toBe(0);

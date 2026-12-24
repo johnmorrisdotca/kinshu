@@ -33,11 +33,14 @@ export function toMinor(amount: number, exponent: number): number {
   assertExponent(exponent);
   const scaled = Math.abs(amount) * 10 ** exponent;
   let minor = Math.round(scaled);
-  // A product this near a half can round the wrong way (1.005 * 100 is 100.49999999999999), so there the
-  // decimal point is moved in the text instead, which is slower.
-  if (minor !== scaled && Math.abs(scaled - Math.floor(scaled) - 0.5) <= scaled * 4 * Number.EPSILON) {
+  // A product this near a half can round the wrong way (1.005 * 100 is 100.49999999999999), so there, and for the
+  // largest amounts, the decimal point is moved in the text instead, which is slower.
+  if (Math.abs(scaled - Math.floor(scaled) - 0.5) <= scaled * 4 * Number.EPSILON) {
     const [digits, power = "0"] = String(Math.abs(amount)).split("e");
-    minor = Math.round(Number(`${digits}e${Number(power) + exponent}`));
+    const [whole, part = ""] = digits.split(".");
+    const text = whole + part;
+    const point = whole.length + Number(power) + exponent;
+    minor = Number(text.slice(0, Math.max(point, 0)).padEnd(point, "0")) + (text[point] >= "5" ? 1 : 0);
   }
   if (minor > Number.MAX_SAFE_INTEGER) throw new RangeError("amount is too large to count in minor units");
   return amount < 0 && minor !== 0 ? -minor : minor;
