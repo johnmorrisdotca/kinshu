@@ -30,7 +30,7 @@ test("Cash rounds Canadian cents to the nearest nickel", async ({ page }) => {
   await page.getByLabel("All currencies").selectOption("CAD");
   await page.locator("#amount").fill("185.07");
   await expect(page.getByRole("heading", { name: "Canada", level: 2 })).toBeVisible();
-  await expect(page.locator("#result")).toHaveText("$185.07 exact. Cash amount 185.05.");
+  await expect(page.locator("#result")).toHaveText("CA$185.07 is paid in cash as CA$185.05.");
   await expect(page.locator("#money li")).toHaveCount(6);
   await expect(page.locator("#flag img")).toBeVisible();
   await checkAccessibility(page);
@@ -69,7 +69,7 @@ test("Bitcoin shows the checked law for El Salvador", async ({ page }) => {
 test("History updates when the year changes", async ({ page }) => {
   await page.getByRole("tab", { name: "History" }).click();
   await expect(page.getByRole("heading", { name: "Canada", level: 2 })).toBeVisible();
-  const note = page.getByText("1 dollar note", { exact: true });
+  const note = page.getByText("CA$1 note", { exact: true });
   const issuing = page.getByRole("heading", { name: "Still being made" });
   await expect(issuing.locator("+ ul").filter({ has: note })).toBeVisible();
   await checkAccessibility(page);
@@ -132,7 +132,7 @@ test("Put it in your page: the choices reach the code, the picture and the embed
 test("The embed page checks what its address says", async ({ page }) => {
   await page.goto("/embed.html?view=cash&currency=%3Cscript%3E&amount=1e99&lang=ja");
   await expect(page.locator("h1")).toHaveText(/^JPY /);
-  await expect(page.locator("#result")).toContainText("12345");
+  await expect(page.locator("#result")).toContainText("¥12,345");
   await expect(page.locator("kazoku-page-credits")).toContainText("Kinshu");
   await checkAccessibility(page);
   await page.goto("/embed.html?view=map&currency=CHF&theme=dark");

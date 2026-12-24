@@ -6,7 +6,7 @@ const PACKAGE = "@johnmorrisdotca/kinshu";
 
 export const USUAL = { view: "cash", currency: "JPY", amount: 12345, size: 480, lang: "en" };
 
-export const LEAD = { en: "Cash amount", ja: "現金の金額" };
+export const LEAD = { en: "Cash amount", ja: "現金で払う金額" };
 const TITLE = { en: "Currency: Kinshu", ja: "通貨：Kinshu" };
 
 /** The embed page's address for these choices: `base` is "" for this site's own copy. */
@@ -27,10 +27,11 @@ const answer = ({ view, currency, amount, lang }, bang, indent = "") =>
         `const text = tender("${currency}").map((code) => regions.of(code)).join("${lang === "ja" ? "、" : ", "}");`,
       ]
     : [
+        `const money = new Intl.NumberFormat("en", { style: "currency", currency: "${currency}" });`,
         `const { exponent } = currency("${currency}")${bang};`,
         `const { cashMinor, pieces } = cashBreakdown(${amount}, "${currency}")${bang};`,
-        `const list = pieces.map((piece) => \`\${piece.count} × \${fromMinor(piece.minor, exponent)}\`).join(", ");`,
-        `const text = \`${LEAD[lang]} \${fromMinor(cashMinor, exponent)} ${currency}: \${list}\`;`,
+        `const list = pieces.map((piece) => \`\${piece.count} × \${money.format(fromMinor(piece.minor, exponent))}\`).join(", ");`,
+        `const text = \`${LEAD[lang]} \${money.format(fromMinor(cashMinor, exponent))}: \${list}\`;`,
       ]
   ).join(`\n${indent}`);
 

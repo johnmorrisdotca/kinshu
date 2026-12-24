@@ -19,12 +19,12 @@ const DESCRIPTION = "Look up any currency: its notes and coins, where it is used
 const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%232f5d4a'/%3E%3Ccircle cx='50' cy='50' r='32' fill='none' stroke='%23e0b43b' stroke-width='6'/%3E%3Ctext x='50' y='65' font-size='42' text-anchor='middle' fill='%23f3efe4'%3E金%3C/text%3E%3C/svg%3E";
 const HEADER = {
   en: { name: "Kinshu 金種", what: "Currencies, their cash and their history", description: DESCRIPTION },
-  ja: { name: "金種 Kinshu", what: "通貨と、その現金と歴史", description: "どの通貨でも、紙幣と硬貨、使われている場所、昔のことを調べられます。" },
+  ja: { name: "金種 Kinshu", what: "通貨の現金と歴史", description: "どの通貨でも、紙幣と硬貨、使える国・地域、歴史を調べられます。" },
 };
 const credits = pageCreditsHtml(
   {
     en: ["Currency names, symbols and places: Unicode CLDR (Unicode-3.0). Notes, coins and history: official pages named on each record. Country names: Kuni. Map: Chizu with Natural Earth (public domain). Flags: Hata, from flag-icons (MIT). Exchange rates are not fetched here."],
-    ja: ["通貨の名前・記号・使われる場所：Unicode CLDR（Unicode-3.0）。紙幣・硬貨・歴史：各データに書かれた公式のページ。国名：Kuni。地図：Chizu と Natural Earth（パブリックドメイン）。旗：Hata（flag-icons、MIT）。このページは為替レートを取得しません。"],
+    ja: ["通貨の名前・記号・使える国・地域：Unicode CLDR（Unicode-3.0）。紙幣・硬貨・歴史：各データに記載した公式ページ。国名：Kuni。地図：Chizu と Natural Earth（パブリックドメイン）。旗：Hata（flag-icons、MIT）。このページは為替レートを取得しません。"],
   },
   { href: "https://github.com/johnmorrisdotca/kinshu/blob/main/NOTICE.md" },
 );

@@ -20,10 +20,11 @@ jsDelivr から読み込む例です。
 <script type="module">
   import { cashBreakdown, currency, fromMinor } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kinshu@0.4/dist/index.js";
 
+  const money = new Intl.NumberFormat("en", { style: "currency", currency: "JPY" });
   const { exponent } = currency("JPY");
   const { cashMinor, pieces } = cashBreakdown(12345, "JPY");
-  const list = pieces.map((piece) => `${piece.count} × ${fromMinor(piece.minor, exponent)}`).join(", ");
-  const text = `Cash amount ${fromMinor(cashMinor, exponent)} JPY: ${list}`;
+  const list = pieces.map((piece) => `${piece.count} × ${money.format(fromMinor(piece.minor, exponent))}`).join(", ");
+  const text = `Cash amount ${money.format(fromMinor(cashMinor, exponent))}: ${list}`;
   document.querySelector("#money").textContent = text;
 </script>
   </body>
@@ -45,14 +46,15 @@ unpkg から読み込む例です。
 <script type="module">
   import { cashBreakdown, currency, fromMinor } from "https://unpkg.com/@johnmorrisdotca/kinshu@0.4/dist/index.js";
 
+  const money = new Intl.NumberFormat("en", { style: "currency", currency: "JPY" });
   const { exponent } = currency("JPY");
   const { cashMinor, pieces } = cashBreakdown(12345, "JPY");
-  const list = pieces.map((piece) => `${piece.count} × ${fromMinor(piece.minor, exponent)}`).join(", ");
-  const text = `Cash amount ${fromMinor(cashMinor, exponent)} JPY: ${list}`;
+  const list = pieces.map((piece) => `${piece.count} × ${money.format(fromMinor(piece.minor, exponent))}`).join(", ");
+  const text = `Cash amount ${money.format(fromMinor(cashMinor, exponent))}: ${list}`;
   document.querySelector("#money").textContent = text;
 </script>
   </body>
 </html>
 ```
 
-アドレスにバージョン 0.4 を指定しているので、後で互換性のない版が出ても、ページには自動で入りません。
+アドレスにバージョン 0.4 を指定しているので、後で互換性のないバージョンが出ても、ページに自動で反映されることはありません。

@@ -15,15 +15,16 @@ Kinshu には関数だけがあり、コンポーネントはありません。�
 import { cashBreakdown, currency, fromMinor } from "@johnmorrisdotca/kinshu";
 
 export function Money() {
+  const money = new Intl.NumberFormat("en", { style: "currency", currency: "JPY" });
   const { exponent } = currency("JPY")!;
   const { cashMinor, pieces } = cashBreakdown(12345, "JPY")!;
-  const list = pieces.map((piece) => `${piece.count} × ${fromMinor(piece.minor, exponent)}`).join(", ");
-  const text = `Cash amount ${fromMinor(cashMinor, exponent)} JPY: ${list}`;
+  const list = pieces.map((piece) => `${piece.count} × ${money.format(fromMinor(piece.minor, exponent))}`).join(", ");
+  const text = `Cash amount ${money.format(fromMinor(cashMinor, exponent))}: ${list}`;
   return <p style={{ maxWidth: 480 }}>{text}</p>;
 }
 ```
 
-いつもどおりに載せます。
+通常どおりマウントします。
 
 ```tsx
 import { createRoot } from "react-dom/client";
@@ -40,10 +41,11 @@ createRoot(document.getElementById("root")!).render(<Money />);
 <script setup lang="ts">
 import { cashBreakdown, currency, fromMinor } from "@johnmorrisdotca/kinshu";
 
+const money = new Intl.NumberFormat("en", { style: "currency", currency: "JPY" });
 const { exponent } = currency("JPY")!;
 const { cashMinor, pieces } = cashBreakdown(12345, "JPY")!;
-const list = pieces.map((piece) => `${piece.count} × ${fromMinor(piece.minor, exponent)}`).join(", ");
-const text = `Cash amount ${fromMinor(cashMinor, exponent)} JPY: ${list}`;
+const list = pieces.map((piece) => `${piece.count} × ${money.format(fromMinor(piece.minor, exponent))}`).join(", ");
+const text = `Cash amount ${money.format(fromMinor(cashMinor, exponent))}: ${list}`;
 </script>
 
 <template>
@@ -51,7 +53,7 @@ const text = `Cash amount ${fromMinor(cashMinor, exponent)} JPY: ${list}`;
 </template>
 ```
 
-次のように載せます。
+次のようにマウントします。
 
 ```ts no-check
 import { createApp } from "vue";
@@ -68,16 +70,17 @@ createApp(Money).mount("#app");
 <script lang="ts">
   import { cashBreakdown, currency, fromMinor } from "@johnmorrisdotca/kinshu";
 
+  const money = new Intl.NumberFormat("en", { style: "currency", currency: "JPY" });
   const { exponent } = currency("JPY")!;
   const { cashMinor, pieces } = cashBreakdown(12345, "JPY")!;
-  const list = pieces.map((piece) => `${piece.count} × ${fromMinor(piece.minor, exponent)}`).join(", ");
-  const text = `Cash amount ${fromMinor(cashMinor, exponent)} JPY: ${list}`;
+  const list = pieces.map((piece) => `${piece.count} × ${money.format(fromMinor(piece.minor, exponent))}`).join(", ");
+  const text = `Cash amount ${money.format(fromMinor(cashMinor, exponent))}: ${list}`;
 </script>
 
 <p style="max-width: 480px">{text}</p>
 ```
 
-次のように載せます。
+次のようにマウントします。
 
 ```ts no-check
 import { mount } from "svelte";
@@ -94,10 +97,11 @@ mount(Money, { target: document.getElementById("app")! });
 import { Component } from "@angular/core";
 import { cashBreakdown, currency, fromMinor } from "@johnmorrisdotca/kinshu";
 
+const money = new Intl.NumberFormat("en", { style: "currency", currency: "JPY" });
 const { exponent } = currency("JPY")!;
 const { cashMinor, pieces } = cashBreakdown(12345, "JPY")!;
-const list = pieces.map((piece) => `${piece.count} × ${fromMinor(piece.minor, exponent)}`).join(", ");
-const text = `Cash amount ${fromMinor(cashMinor, exponent)} JPY: ${list}`;
+const list = pieces.map((piece) => `${piece.count} × ${money.format(fromMinor(piece.minor, exponent))}`).join(", ");
+const text = `Cash amount ${money.format(fromMinor(cashMinor, exponent))}: ${list}`;
 
 @Component({
   selector: "app-money",

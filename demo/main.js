@@ -16,6 +16,8 @@ import {
   tenures,
   withdrawn,
 } from "@johnmorrisdotca/kinshu";
+import { dressMap } from "./map.js";
+import { money as amountText } from "./money.js";
 import { SENTENCES, WORDS } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
@@ -40,6 +42,7 @@ const lawNote = $("law-note");
 const choicesBox = $("choices");
 const historyBody = $("history");
 map.options = { fit: false };
+const ring = dressMap(map, () => paintCodes);
 
 let mode = "cash";
 let part = "money";
@@ -122,11 +125,6 @@ function paint(codes) {
   if (map.getAttribute("highlight") !== next) map.setAttribute("highlight", next);
 }
 
-function hideMapSays() {
-  const says = map.shadowRoot?.querySelector(".czm-says");
-  if (says) says.hidden = true;
-}
-
 function applyPaint(codes) {
   const want = new Set(codes);
   const svg = map.shadowRoot?.querySelector("svg");
@@ -137,6 +135,7 @@ function applyPaint(codes) {
     if (on) node.dataset.tone = "selected";
     else node.removeAttribute("data-tone");
   }
+  ring();
 }
 
 function renderCash(code) {
@@ -151,11 +150,13 @@ function renderCash(code) {
     result.textContent = say().noCash(code, places.length);
   } else {
     const exponent = exponentOf(code);
-    const exact = `${broken.parts.sign}${broken.parts.whole}${broken.parts.fraction === null ? "" : `.${broken.parts.fraction}`}`;
-    result.textContent = say().cash(exact, fromMinor(broken.cashMinor, exponent));
+    const digits = { minimumFractionDigits: exponent, maximumFractionDigits: exponent };
+    const paid = fromMinor(broken.cashMinor, exponent);
+    const cash = amountText(paid, code, digits);
+    result.textContent = value === paid ? say().cash(cash) : say().rounded(amountText(value, code, { ...digits, maximumFractionDigits: 6 }), cash);
     for (const piece of broken.pieces) {
       const row = element("li");
-      row.append(element("span", say().piece(say()[piece.kind], fromMinor(piece.minor, exponent))), element("strong", `× ${piece.count}`));
+      row.append(element("span", say().piece(say()[piece.kind], fromMinor(piece.minor, exponent), code)), element("strong", `× ${piece.count}`));
       money.append(row);
     }
   }
@@ -191,6 +192,7 @@ function countryAt(x, y) {
   return node.dataset.code ?? null;
 }
 
+const ratioText = (ratio) => new Intl.NumberFormat("en", { maximumFractionDigits: 10 }).format(ratio);
 const historyYear = () => (/^\d{4}$/.test(yearInput.value) ? yearInput.value : "1980");
 
 function tenureCovers(row, year) {
@@ -206,8 +208,8 @@ function spanText(issue) {
 }
 
 function issueName(issue) {
-  if (language.lang === "en") return issue.name;
-  return say().piece(say()[issue.kind], fromMinor(issue.minor, exponentOf(issue.code)).toLocaleString("ja"));
+  if (language.lang === "en" && !/^[\d.,]+( dollar)? (note|coin)$/.test(issue.name)) return issue.name;
+  return say().piece(say()[issue.kind], fromMinor(issue.minor, exponentOf(issue.code)), issue.code);
 }
 
 function addGroup(heading, entries) {
@@ -255,7 +257,7 @@ function drawHistory(countryCode) {
   } else {
     const stories = [];
     for (const row of redenominations(countryCode)) {
-      stories.push([say().redenomination(moneyName(row.to), row.ratio, moneyName(row.from), row.on), row.note]);
+      stories.push([say().redenomination(moneyName(row.to), ratioText(row.ratio), moneyName(row.from), row.on), row.note]);
     }
     for (const row of withdrawn(countryCode)) stories.push([say().withdrawn(row.name, row.on), row.note]);
     const census = noteCensus(countryCode);
@@ -270,6 +272,7 @@ function drawHistory(countryCode) {
     if (stories.length > 0 && language.lang === "ja") historyBody.append(element("p", WORDS.ja.englishOnly, "english"));
   }
   if (historyBody.childElementCount === 0) historyBody.append(element("p", rows.length === 0 ? say().noSpell : say().nothing));
+  $("list-note").hidden = part !== "money" || active.length === 0;
   note.textContent = say().historyHint;
 }
 
@@ -452,9 +455,7 @@ map.addEventListener("click", pickCountry);
 map.addEventListener("chizu-select", (event) => {
   if (event.detail?.code) choose(event.detail.code);
 });
-map.addEventListener("chizu-load", hideMapSays);
 map.addEventListener("chizu-view", () => {
-  hideMapSays();
   if (paintCodes.length > 0) applyPaint(paintCodes);
 });
 

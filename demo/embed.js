@@ -1,6 +1,8 @@
 // The embed page: the cash breakdown or the map of the one currency its address names.
 import "@johnmorrisdotca/chizu/element/define";
 import { cashBreakdown, currency, fromMinor, isCurrencyCode, tender } from "@johnmorrisdotca/kinshu";
+import { dressMap } from "./map.js";
+import { money } from "./money.js";
 import { SENTENCES, WORDS } from "./words.js";
 
 const asked = new URLSearchParams(location.search);
@@ -30,24 +32,22 @@ if (view === "map") {
   map.setAttribute("lang", lang);
   if (theme === "light" || theme === "dark") map.setAttribute("theme", theme);
   map.setAttribute("highlight", places.join(" "));
-  map.setAttribute("label", `${title}: ${WORDS[lang].embedMap}`);
-  const hideSays = () => {
-    const says = map.shadowRoot?.querySelector(".czm-says");
-    if (says) says.hidden = true;
-  };
-  map.addEventListener("chizu-load", hideSays);
-  map.addEventListener("chizu-view", hideSays);
+  map.setAttribute("label", `${title}${lang === "ja" ? "：" : ": "}${WORDS[lang].embedMap}`);
+  dressMap(map, () => places);
   map.hidden = false;
 } else {
   const broken = cashBreakdown(amount, code);
   if (broken === null) result.textContent = say.noCash(code, tender(code).length);
   else {
     const { exponent } = item;
-    result.textContent = say.cash(fromMinor(broken.exactMinor, exponent), fromMinor(broken.cashMinor, exponent));
+    const digits = { minimumFractionDigits: exponent, maximumFractionDigits: exponent };
+    const paid = fromMinor(broken.cashMinor, exponent);
+    const cash = money(paid, code, digits);
+    result.textContent = amount === paid ? say.cash(cash) : say.rounded(money(amount, code, { ...digits, maximumFractionDigits: 6 }), cash);
     for (const piece of broken.pieces) {
       const row = document.createElement("li");
       const name = document.createElement("span");
-      name.textContent = say.piece(say[piece.kind], fromMinor(piece.minor, exponent));
+      name.textContent = say.piece(say[piece.kind], fromMinor(piece.minor, exponent), code);
       const count = document.createElement("strong");
       count.textContent = `× ${piece.count}`;
       row.append(name, count);

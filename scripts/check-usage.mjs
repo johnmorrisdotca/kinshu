@@ -96,7 +96,7 @@ const opened = async (run) => {
 };
 
 /** The answer the examples write at the usual choices. */
-const ANSWER = "Cash amount 12345 JPY: 1 × 10000, 2 × 1000, 3 × 100, 4 × 10, 1 × 5";
+const ANSWER = "Cash amount ¥12,345: 1 × ¥10,000, 2 × ¥1,000, 3 × ¥100, 4 × ¥10, 1 × ¥5";
 const seesMoney = async (scope) => {
   await scope.getByText(ANSWER, { exact: true }).waitFor({ timeout: 60_000 });
 };
@@ -218,7 +218,7 @@ await step("react-ssr", async () => {
     splitting: false,
   });
   const html = execFileSync(process.execPath, [out], { cwd: usage, encoding: "utf8" });
-  if (!html.includes("1 × 10000"))
+  if (!html.includes("1 × ¥10,000"))
     throw new Error(`the server render lost the money: ${html.slice(0, 300)}`);
 });
 

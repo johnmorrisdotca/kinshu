@@ -3,8 +3,8 @@
   --intro-room: 8rem;
   --intro-room-wide: 5.25rem;
 }
-[hidden] {
-  display: none !important;
+:root [hidden] {
+  display: none;
 }
 kazoku-page-header {
   margin-bottom: 12px;
@@ -55,17 +55,12 @@ kazoku-page-header {
 @media (min-width: 900px) {
   .stage {
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: 24px;
   }
 }
 .map-side,
 .record {
   min-width: 0;
-}
-chizu-map {
-  display: block;
-  width: 100%;
-  background: var(--surface);
-  border: 1px solid var(--rule);
 }
 .note,
 .english,
@@ -77,14 +72,9 @@ chizu-map {
   font-size: 0.85rem;
   min-height: 2.8em;
 }
-@media (min-width: 900px) {
-  .record {
-    min-height: 24rem;
-  }
-}
 .mast {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   min-height: 5rem;
 }

@@ -41,7 +41,7 @@
         </div>
         <div class="stage">
           <div class="map-side">
-            <chizu-map id="map" region="world" capital="off" selectable="off"></chizu-map>
+            <chizu-map id="map" region="world" capital="off" selectable="off" small-states width="2000"></chizu-map>
             <p class="note" id="note"></p>
           </div>
           <section class="record" aria-labelledby="record-title">
@@ -68,6 +68,7 @@
               </fieldset>
               <!-- biome-ignore lint/a11y/useSemanticElements lint/a11y/noNoninteractiveTabindex: a named box that a keyboard can scroll. -->
               <div class="scroll" id="history" role="region" aria-label="History" data-say-label="tabHistory" tabindex="0"></div>
+              <p class="note" id="list-note" data-say="listNote">This list has the notes and coins this package uses to make change, and may leave out rarer ones.</p>
             </div>
           </section>
         </div>

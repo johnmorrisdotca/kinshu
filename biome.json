@@ -130,6 +130,10 @@
           "window"
         ]
       }
+    },
+    {
+      "includes": ["examples/**"],
+      "linter": { "rules": { "style": { "noNonNullAssertion": "off" } } }
     }
   ],
   "assist": {

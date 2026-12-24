@@ -21,8 +21,9 @@ function preview() {
   } else {
     const { exponent } = currency(at.currency);
     const { cashMinor, pieces } = cashBreakdown(at.amount, at.currency);
-    const list = pieces.map((piece) => `${piece.count} × ${fromMinor(piece.minor, exponent)}`).join(", ");
-    text = `${LEAD[at.lang]} ${fromMinor(cashMinor, exponent)} ${at.currency}: ${list}`;
+    const money = new Intl.NumberFormat("en", { style: "currency", currency: at.currency });
+    const list = pieces.map((piece) => `${piece.count} × ${money.format(fromMinor(piece.minor, exponent))}`).join(", ");
+    text = `${LEAD[at.lang]} ${money.format(fromMinor(cashMinor, exponent))}: ${list}`;
   }
   // The panel draws the picture inside its own shadow, where the page's stylesheet does not reach.
   const box = document.createElement("p");

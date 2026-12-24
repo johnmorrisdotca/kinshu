@@ -12,10 +12,11 @@ description: Vite や webpack で Kinshu を使います。
 ```ts no-run
 import { cashBreakdown, currency, fromMinor } from "@johnmorrisdotca/kinshu";
 
+const money = new Intl.NumberFormat("en", { style: "currency", currency: "JPY" });
 const { exponent } = currency("JPY")!;
 const { cashMinor, pieces } = cashBreakdown(12345, "JPY")!;
-const list = pieces.map((piece) => `${piece.count} × ${fromMinor(piece.minor, exponent)}`).join(", ");
-const text = `Cash amount ${fromMinor(cashMinor, exponent)} JPY: ${list}`;
+const list = pieces.map((piece) => `${piece.count} × ${money.format(fromMinor(piece.minor, exponent))}`).join(", ");
+const text = `Cash amount ${money.format(fromMinor(cashMinor, exponent))}: ${list}`;
 const box = document.querySelector<HTMLElement>("#money")!;
 box.style.maxWidth = "480px";
 box.textContent = text;
@@ -40,15 +41,16 @@ box.textContent = text;
 
 ## webpack
 
-`src/index.js`（ページに `<p id="money"></p>` を置きます）
+`src/index.js`（ページには `<p id="money"></p>` が必要です）
 
 ```js no-check
 import { cashBreakdown, currency, fromMinor } from "@johnmorrisdotca/kinshu";
 
+const money = new Intl.NumberFormat("en", { style: "currency", currency: "JPY" });
 const { exponent } = currency("JPY");
 const { cashMinor, pieces } = cashBreakdown(12345, "JPY");
-const list = pieces.map((piece) => `${piece.count} × ${fromMinor(piece.minor, exponent)}`).join(", ");
-const text = `Cash amount ${fromMinor(cashMinor, exponent)} JPY: ${list}`;
+const list = pieces.map((piece) => `${piece.count} × ${money.format(fromMinor(piece.minor, exponent))}`).join(", ");
+const text = `Cash amount ${money.format(fromMinor(cashMinor, exponent))}: ${list}`;
 const box = document.querySelector("#money");
 box.style.maxWidth = "480px";
 box.textContent = text;
@@ -60,4 +62,4 @@ box.textContent = text;
 export default { mode: "production", entry: "./src/index.js", output: { filename: "main.js" } };
 ```
 
-メインの入り口には、すべての通貨のデータが入っています。`kinshu/minor`、`kinshu/parts`、`kinshu/breakdown` はデータを含みません。`kinshu/cash/jpy` などには、一つの通貨の紙幣と硬貨だけが入っています。
+メインのエントリーポイントには、すべての通貨のデータが入っています。`kinshu/minor`、`kinshu/parts`、`kinshu/breakdown` はデータを含みません。`kinshu/cash/jpy` などには、一つの通貨の紙幣と硬貨だけが入っています。
