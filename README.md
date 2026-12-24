@@ -44,7 +44,7 @@ limit, a `read`), so timeouts and caching stay yours.
 
 為替レートは `kinshu/rates` です。カナダ銀行の日次平均と欧州中央銀行のユーロ参照レートを読み、
 二つを突き合わせて、クロスレートを計算します。依存するパッケージはなく、自分では通信しません。
-`fetcher`（大きさを制限したい場合は `read` も）を渡すので、タイムアウトとキャッシュは利用する側で決められます。
+`fetcher`（サイズを制限したい場合は `read` も）を渡すので、タイムアウトとキャッシュは利用する側で決められます。
 
 ```ts
 import { fetchRates, reconcileRates } from "@johnmorrisdotca/kinshu/rates";
@@ -64,13 +64,13 @@ const { snapshots, checks } = reconcileRates(fetched);
 (https://www.bankofcanada.ca/terms/).
 
 `bankOfCanadaCadPer` は、指定した通貨コードそれぞれについて、1 単位あたりのカナダドルを、カナダ銀行が公表する値のまま返します。
-`completeDays` は、すべてのコードがそろっている日だけを残します。カナダ銀行は、出典として名前を示すことを求めています
+`completeDays` は、すべてのコードがそろっている日だけを残します。カナダ銀行は、出典として明記することを求めています
 （https://www.bankofcanada.ca/terms/）。
 
 Bitcoin is `kinshu/bitcoin`. A country is listed only when a primary source has been read.
 El Salvador's 2025 decree is the first row. The rest are not guessed.
 
-ビットコインは `kinshu/bitcoin` です。一次資料を確認できた国だけを載せています。
+ビットコインの法律は `kinshu/bitcoin` で調べられます。一次資料を確認できた国だけを載せています。
 最初の行は、エルサルバドルの 2025 年の法令です。そのほかの国は、推測では載せません。
 
 ## Find currencies and cash by kind / 通貨とお金を種類で探す
@@ -110,8 +110,8 @@ Territorial tender means at least one listed place is a territory or special reg
 Cash rounding and minor-unit tags use CLDR's cash step and exponent. A withdrawn issue has
 a recorded end to its legal tender.
 
-共通の通貨とは、今の通貨が、載っている二つ以上の地域で法定通貨であることです。
-領土や特別な地域で使う通貨とは、載っている地域の少なくとも一つが、Kuni で領土か特別な地域になっていることです。
+「共通の通貨」は、今の通貨のうち、一覧の二つ以上の地域で法定通貨になっているものです。
+「領土や特別な地域の通貨」は、一覧の地域のうち少なくとも一つが、Kuni で領土か特別な地域に分類されているものです。
 現金払いの端数処理と補助単位のタグは、CLDR の現金の刻み幅と小数の桁数を使います。使えなくなったお金のデータには、
 法定通貨でなくなった日が記録されています。
 
@@ -121,8 +121,8 @@ The [demo](https://johnmorrisdotca.github.io/kinshu/) writes the code for your c
 React, Vue, Angular, Svelte, Node and an iframe. [The guides](https://johnmorrisdotca.github.io/kinshu/docs/) cover each one, and
 `examples/` holds the files that `pnpm test:usage` runs.
 
-[デモ](https://johnmorrisdotca.github.io/kinshu/)では、選んだ通貨のコードを、script タグ、モジュール、React、Vue、Angular、
-Svelte、Node、iframe の形で取れます。それぞれの使い方は[ガイド](https://johnmorrisdotca.github.io/kinshu/docs/ja/)にあります。
+[デモ](https://johnmorrisdotca.github.io/kinshu/)では、選んだ通貨を表示するコードを、script タグ、モジュール、React、Vue、Angular、
+Svelte、Node、iframe の形式でコピーできます。それぞれの使い方は[ガイド](https://johnmorrisdotca.github.io/kinshu/docs/ja/)にあります。
 `examples/` には、`pnpm test:usage` で実行するファイルがあります。
 
 ```sh

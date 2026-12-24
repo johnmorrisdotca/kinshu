@@ -17,4 +17,4 @@ const names = new Intl.DisplayNames(["ja"], { type: "region" });
 console.log(tender("CHF").map((code) => names.of(code)).join("、"));
 ```
 
-この一覧は、Unicode CLDR のデータ（Kuni を通して使います）にコソボを足したものです。法定通貨の地域を示すもので、店が受け取る場所を示すものではありません。`accepted` は、法定通貨ではないがよく使われる地域のためのものですが、まだデータはありません。
+この一覧は、Unicode CLDR のデータ（Kuni を通して使います）にコソボを足したものです。法定通貨の地域を示すもので、店で受け取ってもらえる場所を示すものではありません。`accepted` は、法定通貨ではないものの、よく使われている地域を返すためのものですが、まだデータはありません。
