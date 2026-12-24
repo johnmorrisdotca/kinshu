@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-25
+
 ### Added
 
 - A public demo and documentation site, with an embed page, code for script tags, modules, React, Vue, Svelte, Angular, Node and iframes, tested examples, and guides in English and Japanese.
@@ -67,7 +69,8 @@ All notable changes to this project are written here. The format follows
 - History: `tenures`, `redenominations` and `issuesAt`, so a currency's notes and coins can be read for a given year.
 - `kinshu/minor`, `kinshu/parts` and `kinshu/breakdown` with no dataset, `kinshu/cash/<code>` per currency, and `kinshu/bitcoin` for places with a primary-source decree.
 
-[Unreleased]: https://github.com/johnmorrisdotca/kinshu/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/kinshu/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/johnmorrisdotca/kinshu/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/johnmorrisdotca/kinshu/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/johnmorrisdotca/kinshu/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/johnmorrisdotca/kinshu/compare/v0.2.0...v0.3.0
