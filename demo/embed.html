@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- One currency and nothing else, for another site's iframe. Its address says what to show:
+     embed.html?view=cash&currency=CAD&amount=185.07&lang=ja&theme=dark or embed.html?view=map&currency=EUR
+     It stores nothing and tracks nothing. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Currency: Kinshu</title>
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="kinshu.css" />
+  </head>
+  <body class="embedded">
+    <main>
+      <h1 id="title">Kinshu</h1>
+      <p id="result"></p>
+      <ul class="money" id="money"></ul>
+      <chizu-map id="map" region="world" capital="off" selectable="off" hidden></chizu-map>
+      <!--frame:credits-->
+    </main>
+    <script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="embed.js"></script>
+  </body>
+</html>

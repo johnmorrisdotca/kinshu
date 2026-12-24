@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--family:head-->
+    <link rel="icon" href="<!-- family:icon -->" />
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="kinshu.css" />
+  </head>
+  <body>
+    <main>
+      <!-- family:header -->
+      <!--frame:header-->
+      <div class="fam-tabs views" role="tablist" aria-label="View" data-say-label="views">
+        <button type="button" role="tab" id="tab-cash" aria-controls="view" data-view="cash" aria-selected="true" data-say="tabCash">Cash</button>
+        <button type="button" role="tab" id="tab-law" aria-controls="view" data-view="law" aria-selected="false" tabindex="-1" data-say="tabLaw">Bitcoin</button>
+        <button type="button" role="tab" id="tab-quiz" aria-controls="view" data-view="quiz" aria-selected="false" tabindex="-1" data-say="tabQuiz">Quiz</button>
+        <button type="button" role="tab" id="tab-history" aria-controls="view" data-view="history" aria-selected="false" tabindex="-1" data-say="tabHistory">History</button>
+      </div>
+      <div id="view" role="tabpanel" aria-labelledby="tab-cash">
+        <div class="controls">
+          <div class="fam-row" data-for="cash">
+            <span class="fam-label" id="currency-label" data-say="currency">Currency</span>
+            <fieldset class="fam-seg" id="common" aria-labelledby="currency-label"></fieldset>
+          </div>
+          <div class="fam-row" data-for="cash">
+            <label class="fam-label" for="currency" data-say="allCurrencies">All currencies</label>
+            <select class="fam-field" id="currency"></select>
+            <label class="fam-label" for="amount" data-say="amount">Amount</label>
+            <input class="fam-field number" id="amount" type="number" min="0" step="any" value="10000" inputmode="decimal" />
+          </div>
+          <div class="fam-row" data-for="law" hidden>
+            <span class="fam-label" id="law-label" data-say="country">Country</span>
+            <fieldset class="fam-seg" id="laws" aria-labelledby="law-label"></fieldset>
+          </div>
+          <div class="fam-row" data-for="history" hidden>
+            <label class="fam-label" for="country" data-say="country">Country</label>
+            <select class="fam-field" id="country"></select>
+            <label class="fam-label" for="year" data-say="year">Year</label>
+            <input class="fam-field number" id="year" type="number" min="1600" max="2100" value="1980" inputmode="numeric" />
+          </div>
+        </div>
+        <div class="stage">
+          <div class="map-side">
+            <chizu-map id="map" region="world" capital="off" selectable="off"></chizu-map>
+            <p class="note" id="note"></p>
+          </div>
+          <section class="record" aria-labelledby="record-title">
+            <div class="mast">
+              <hata-flag id="flag" shape="4:3" size="56"></hata-flag>
+              <div>
+                <h2 id="record-title">Kinshu</h2>
+                <p id="deck"></p>
+              </div>
+            </div>
+            <p id="result" aria-live="polite"></p>
+            <ul class="money" id="money" data-for="cash"></ul>
+            <p id="law-note" data-for="law" lang="en" hidden></p>
+            <p class="english" id="law-english" data-for="law" data-say="englishOnly" hidden></p>
+            <div class="quiz" data-for="quiz" hidden>
+              <div class="choices" id="choices"></div>
+              <button type="button" class="fam-button" id="next" data-say="next">Next question</button>
+            </div>
+            <div class="history" data-for="history" hidden>
+              <fieldset class="fam-seg" id="parts" aria-label="Show" data-say-label="show">
+                <button type="button" data-part="money" aria-pressed="true" data-say="partMoney">Notes and coins</button>
+                <button type="button" data-part="currencies" aria-pressed="false" data-say="partCurrencies">Currencies</button>
+                <button type="button" data-part="changes" aria-pressed="false" data-say="partChanges">Changes</button>
+              </fieldset>
+              <!-- biome-ignore lint/a11y/useSemanticElements lint/a11y/noNoninteractiveTabindex: a named box that a keyboard can scroll. -->
+              <div class="scroll" id="history" role="region" aria-label="History" data-say-label="tabHistory" tabindex="0"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <!-- family:unreviewed -->
+      <section class="more" aria-labelledby="embed-title">
+        <h2 id="embed-title" data-say="embedTitle">Put it in your page</h2>
+        <p data-say="embedText"></p>
+        <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" kinds="html module react vue angular svelte node iframe" sizes="320 480 640" size="480" open-href="embed.html" docs-href="docs/">
+          <div slot="options" class="embed-options" id="embed-options">
+            <div class="fam-row">
+              <span class="fam-label" id="embed-view-label" data-say="embedShow">Show</span>
+              <fieldset class="fam-seg" aria-labelledby="embed-view-label" id="embed-view">
+                <button type="button" data-value="cash" data-say="embedCash">Cash breakdown</button>
+                <button type="button" data-value="map" data-say="embedMap">Map</button>
+              </fieldset>
+            </div>
+            <div class="fam-row">
+              <label class="fam-label" for="embed-amount" data-say="amount">Amount</label>
+              <input class="fam-field number" id="embed-amount" type="number" min="0" step="any" value="12345" inputmode="decimal" />
+            </div>
+          </div>
+        </kazoku-embed-panel>
+      </section>
+      <!--frame:credits-->
+      <!-- family:footer -->
+    </main>
+    <!-- family:script -->
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

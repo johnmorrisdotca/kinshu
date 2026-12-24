@@ -1,108 +1,96 @@
-import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+// Builds the static demo for GitHub Pages from Kazoku UI's shared header, footer and stylesheet, plus Kinshu's page, styles and compiled library.
+import { readFileSync, rmSync, mkdirSync, writeFileSync, cpSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
+import { extname } from "node:path";
 import process from "node:process";
+import { buildFamilyParts, familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
+import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { build } from "esbuild";
 
 const [flag, port, ...extra] = process.argv.slice(2);
-if (flag !== undefined && (flag !== "--port" || (port !== "7895" && port !== "7896") || extra.length > 0)) {
-  throw new Error("Usage: pnpm site [--port 7895|7896]");
+if (flag !== undefined && (flag !== "--port" || !/^78(7[5-9]|[89]\d)$/.test(port ?? "") || extra.length > 0)) {
+  throw new Error("Usage: pnpm site [--port 7875 to 7899]");
 }
+
+const id = "kinshu";
+const DESCRIPTION = "Look up any currency: its notes and coins, where it is used, and its past.";
+const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%232f5d4a'/%3E%3Ccircle cx='50' cy='50' r='32' fill='none' stroke='%23e0b43b' stroke-width='6'/%3E%3Ctext x='50' y='65' font-size='42' text-anchor='middle' fill='%23f3efe4'%3E金%3C/text%3E%3C/svg%3E";
+const HEADER = {
+  en: { name: "Kinshu 金種", what: "Currencies, their cash and their history", description: DESCRIPTION },
+  ja: { name: "金種 Kinshu", what: "通貨と、その現金と歴史", description: "どの通貨でも、紙幣と硬貨、使われている場所、昔のことを調べられます。" },
+};
+const credits = pageCreditsHtml(
+  {
+    en: ["Currency names, symbols and places: Unicode CLDR (Unicode-3.0). Notes, coins and history: official pages named on each record. Country names: Kuni. Map: Chizu with Natural Earth (public domain). Flags: Hata, from flag-icons (MIT). Exchange rates are not fetched here."],
+    ja: ["通貨の名前・記号・使われる場所：Unicode CLDR（Unicode-3.0）。紙幣・硬貨・歴史：各データに書かれた公式のページ。国名：Kuni。地図：Chizu と Natural Earth（パブリックドメイン）。旗：Hata（flag-icons、MIT）。このページは為替レートを取得しません。"],
+  },
+  { href: "https://github.com/johnmorrisdotca/kinshu/blob/main/NOTICE.md" },
+);
+const embedCredits = pageCreditsHtml(
+  {
+    en: ["Kinshu (MIT). Data: Unicode CLDR. Map: Chizu with Natural Earth."],
+    ja: ["Kinshu（MIT）。データ：Unicode CLDR。地図：Chizu と Natural Earth。"],
+  },
+  { href: "https://johnmorrisdotca.github.io/kinshu/", embed: true },
+);
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
-copyFileSync("demo/main.js", "site/main.js");
+cpSync("demo/kinshu.css", "site/kinshu.css");
+writeFileSync("site/family.css", readFileSync(familyCssPath(), "utf8"));
 
-const html = `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kinshu</title>
-  <script type="importmap">
-  {
-    "imports": {
-      "@johnmorrisdotca/kinshu": "../dist/index.js",
-      "@johnmorrisdotca/hata/element/define": "../node_modules/@johnmorrisdotca/hata/dist/element-define.js",
-      "@johnmorrisdotca/chizu/element/define": "../node_modules/@johnmorrisdotca/chizu/dist/element-define.js",
-      "@johnmorrisdotca/kuni": "../node_modules/@johnmorrisdotca/kuni/dist/index.js"
-    }
-  }
-  </script>
-  <style>
-    body { margin: 0; font: 16px/1.45 "Iowan Old Style", Palatino, Georgia, serif; color: #1c1915; background: #f6f1e7; }
-    main { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
-    h1 { font-weight: 600; font-size: 32px; margin: 0 0 8px; }
-    .lead { margin: 0 0 20px; }
-    label { display: block; margin: 10px 0; }
-    [hidden] { display: none !important; }
-    select, input, button { font: inherit; }
-    select, input { padding: 6px 8px; }
-    .mode { display: flex; gap: 8px; margin-bottom: 12px; }
-    button[aria-pressed="true"] { background: #214337; color: #f6f1e7; }
-    .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
-    .choices button { padding: 8px 12px; }
-    .choices button[data-mark="right"] { background: #214337; color: #f6f1e7; }
-    .choices button[data-mark="wrong"] { background: #8a3b3b; color: #f6f1e7; }
-    .timeline { list-style: none; padding: 0; margin: 8px 0 12px; }
-    .timeline li { padding: 4px 0; border-top: 1px solid #e4dccb; }
-    .mast { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; margin: 4px 0 12px; }
-    .mast h2 { margin: 0; font-size: 32px; font-weight: 600; line-height: 1.1; }
-    .names { flex: 1 1 160px; min-width: 0; }
-    .mast p { margin: 4px 0 0; color: #5c564c; }
-    .controls { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 16px; max-width: 100%; }
-    .controls label { display: flex; align-items: center; gap: 8px; margin: 0; min-width: 0; max-width: 100%; }
-    .controls select, .controls input { max-width: 100%; }
-    .controls input[type="number"] { width: 6rem; }
-    .record h3 { margin: 18px 0 0; font-size: 13px; font-weight: 600; color: #5c564c; }
-    .pieces { list-style: none; padding: 0; margin: 0; }
-    .pieces li { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid #e4dccb; }
-    .pieces .when { color: #5c564c; text-align: right; }
-    .story { margin: 12px 0 0; }
-    chizu-map { display: block; width: 100%; margin: 0 0 16px; background: #fff; border: 1px solid #e4dccb; }
-    .note { color: #5c564c; }
-    @media (max-width: 640px) {
-      .mast h2 { font-size: 26px; }
-      .controls { margin-left: 0; width: 100%; justify-content: flex-start; }
-      .controls label { width: 100%; }
-    }
-    /* A control's words are a label, not text to select. Fields stay selectable. */
-    :where(button, summary, select, label, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="menuitem"], [role="option"], input[type="range"], input[type="checkbox"], input[type="radio"]) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-    label :is(textarea, input:not([type="range"], [type="checkbox"], [type="radio"]), [contenteditable]) { -webkit-user-select: text; user-select: text; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>Kinshu</h1>
-    <p class="lead">Where a currency is legal tender, and the notes and coins that make an amount.</p>
-    <div id="app"></div>
-  </main>
-  <script type="module" src="./main.js?v=16"></script>
-</body>
-</html>
-`;
+// Each <!-- family:key --> and <!--frame:key--> in demo/index.html and demo/embed.html is replaced by the text below.
+const parts = {
+  head: familyHead({ id, title: "Kinshu 金種 — Currencies, cash and history", description: DESCRIPTION }),
+  icon,
+  header: familyHeader({ id, links: [{ href: "docs/index.html", say: "pageDocs" }] }),
+  unreviewed: familyUnreviewed({ id }),
+  footer: familyFooter({ id }),
+  script: `<script>${FAMILY_SCRIPT}</script>
+    <script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="embed-panel.js"></script>`,
+};
+const filled = (file, frame) =>
+  readFileSync(`demo/${file}`, "utf8")
+    .replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => parts[key])
+    .replace(/<!--frame:([a-z]+)-->/g, (_match, key) => frame[key]);
+writeFileSync("site/index.html", filled("index.html", { header: pageHeaderHtml(HEADER), credits }));
+writeFileSync("site/embed.html", filled("embed.html", { credits: embedCredits }));
 
-writeFileSync("site/index.html", html);
-console.log("wrote site/");
+// Chizu and Hata load their drawings when asked, so the scripts are split into chunks.
+await build({
+  entryPoints: { main: "demo/main.js", embed: "demo/embed.js", "embed-panel": "demo/embed-panel.js" },
+  alias: { "@johnmorrisdotca/kinshu": "./dist/index.js" },
+  outdir: "site",
+  chunkNames: "chunks/[name]-[hash]",
+  bundle: true,
+  splitting: true,
+  format: "esm",
+  minify: true,
+  charset: "utf8",
+  logLevel: "warning",
+});
+await buildFamilyParts("site");
+console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
 
 if (port !== undefined) {
   const host = "127.0.0.1";
-  const vendorModule = /^\/node_modules\/@johnmorrisdotca\/(chizu|hata|kuni)\/dist\/(?:[\w-]+\/)*[\w-][\w.-]*\.js$/;
+  const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".wasm": "application/wasm" };
   createServer(async (request, response) => {
-    const pathname = request.url?.split("?", 1)[0] ?? "";
-    const path = pathname === "/site/" ? "/site/index.html" : pathname;
-    const isHtml = path === "/site/index.html";
-    const isModule = path === "/site/main.js" || path === "/dist/index.js" || vendorModule.test(path);
-    if ((!isHtml && !isModule) || (request.method !== "GET" && request.method !== "HEAD")) {
+    const pathname = decodeURIComponent(request.url?.split("?", 1)[0] ?? "");
+    const path = pathname.endsWith("/") ? `${pathname}index.html` : pathname;
+    if (path.split("/").includes("..") || (request.method !== "GET" && request.method !== "HEAD")) {
       response.writeHead(404).end();
       return;
     }
-
     try {
-      const body = await readFile(new URL(`..${path}`, import.meta.url));
-      response.writeHead(200, { "Content-Type": isHtml ? "text/html; charset=utf-8" : "text/javascript; charset=utf-8" });
+      const body = await readFile(`site${path}`);
+      response.writeHead(200, { "Content-Type": `${types[extname(path)] ?? "application/octet-stream"}; charset=utf-8` });
       response.end(body);
-    } catch (error) {
-      response.writeHead(error.code === "ENOENT" ? 404 : 500).end();
+    } catch {
+      response.writeHead(404).end();
     }
-  }).listen(Number(port), host, () => console.log(`http://${host}:${port}/site/`));
+  }).listen(Number(port), host, () => console.log(`http://${host}:${port}/`));
 }
