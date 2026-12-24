@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kinshu from unpkg</title>
+  </head>
+  <body>
+<p id="money" style="max-width: 480px"></p>
+<script type="module">
+  import { cashBreakdown, currency, fromMinor } from "https://unpkg.com/@johnmorrisdotca/kinshu@0.4/dist/index.js";
+
+  const { exponent } = currency("JPY");
+  const { cashMinor, pieces } = cashBreakdown(12345, "JPY");
+  const list = pieces.map((piece) => `${piece.count} × ${fromMinor(piece.minor, exponent)}`).join(", ");
+  const text = `Cash amount ${fromMinor(cashMinor, exponent)} JPY: ${list}`;
+  document.querySelector("#money").textContent = text;
+</script>
+  </body>
+</html>
