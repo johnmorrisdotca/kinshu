@@ -83,7 +83,13 @@ if (port !== undefined) {
   const host = "127.0.0.1";
   const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".wasm": "application/wasm" };
   createServer(async (request, response) => {
-    const pathname = decodeURIComponent(request.url?.split("?", 1)[0] ?? "");
+    let pathname;
+    try {
+      pathname = decodeURIComponent(request.url?.split("?", 1)[0] ?? "");
+    } catch {
+      response.writeHead(400).end();
+      return;
+    }
     const path = pathname.endsWith("/") ? `${pathname}index.html` : pathname;
     if (path.split("/").includes("..") || (request.method !== "GET" && request.method !== "HEAD")) {
       response.writeHead(404).end();

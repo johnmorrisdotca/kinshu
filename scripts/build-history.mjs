@@ -7,7 +7,8 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expandTags } from "../src/tags.ts";
 
-const CLDR = "/Users/john/Projects/kuni/node_modules/cldr-core/supplemental/currencyData.json";
+const KUNI_DIR = process.env.KUNI_DIR ?? fileURLToPath(new URL("../../kuni", import.meta.url));
+const CLDR = `${KUNI_DIR}/node_modules/cldr-core/supplemental/currencyData.json`;
 const OUT = new URL("../src/data/tenures.data.ts", import.meta.url);
 
 const regions = JSON.parse(readFileSync(CLDR, "utf8")).supplemental.currencyData.region;

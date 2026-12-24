@@ -7,8 +7,10 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expandTags } from "../src/tags.ts";
 
-const CLDR = "/Users/john/Projects/kuni/node_modules/cldr-core/supplemental/currencyData.json";
-const KUNI = "/Users/john/Projects/kuni/src/data/countries.data.ts";
+// A checkout of Kuni with its dependencies installed, beside this one unless KUNI_DIR says where.
+const KUNI_DIR = process.env.KUNI_DIR ?? fileURLToPath(new URL("../../kuni", import.meta.url));
+const CLDR = `${KUNI_DIR}/node_modules/cldr-core/supplemental/currencyData.json`;
+const KUNI = `${KUNI_DIR}/src/data/countries.data.ts`;
 const OUT = new URL("../src/data/currencies.data.ts", import.meta.url);
 
 const fractions = JSON.parse(readFileSync(CLDR, "utf8")).supplemental.currencyData.fractions;
