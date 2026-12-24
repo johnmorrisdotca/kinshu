@@ -42,7 +42,12 @@ const lawNote = $("law-note");
 const choicesBox = $("choices");
 const historyBody = $("history");
 map.options = { fit: false };
-const ring = dressMap(map, () => paintCodes);
+const chosenPlace = () => {
+  if (mode === "quiz") return question?.country;
+  if (mode === "history") return historyCountry;
+  return mode === "law" ? lawCountry : pointed;
+};
+const ring = dressMap(map, () => paintCodes, chosenPlace);
 
 let mode = "cash";
 let part = "money";
