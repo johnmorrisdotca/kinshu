@@ -198,7 +198,7 @@ export function bankOfCanadaCadPer(body: RateBody, codes: readonly string[]): Ra
     const day = new Map<string, number>();
     for (const code of codes) {
       const value = cadValue(row, code);
-      if (value > 0) day.set(code, value);
+      if (value > 0 && Number.isFinite(value)) day.set(code, value);
     }
     if (day.size) days.set(row.d, day);
   }
@@ -245,7 +245,11 @@ export function parseBankOfCanada(body: RateBody, pair: RatePair): RateDays {
  * ```ts
  * import { parseEuropeanCentralBank } from "@johnmorrisdotca/kinshu/rates";
  *
- * const csv = "CURRENCY,TIME_PERIOD,OBS_VALUE\nCAD,2026-11-20,1.6\nUSD,2026-11-20,1.15";
+ * const csv = [
+ *   "KEY,FREQ,CURRENCY,CURRENCY_DENOM,EXR_TYPE,EXR_SUFFIX,TIME_PERIOD,OBS_VALUE",
+ *   "EXR.D.CAD.EUR.SP00.A,D,CAD,EUR,SP00,A,2026-11-20,1.6",
+ *   "EXR.D.USD.EUR.SP00.A,D,USD,EUR,SP00,A,2026-11-20,1.15",
+ * ].join("\n");
  * const pair = { base: "CAD", quotes: ["USD"] };
  * console.log(parseEuropeanCentralBank(csv, pair));
  * ```
@@ -255,7 +259,7 @@ export function parseEuropeanCentralBank(csv: string, pair: RatePair): RateDays 
   for (const line of csv.split(/\r?\n/).slice(1)) {
     const cells = line.split(",");
     const rate = Number(cells[7]);
-    if (cells[0]?.startsWith("EXR.D.") && /^\d{4}-\d{2}-\d{2}$/.test(cells[6]) && rate > 0) euro.set(cells[6], (euro.get(cells[6]) ?? new Map()).set(cells[2], rate));
+    if (cells[0]?.startsWith("EXR.D.") && /^\d{4}-\d{2}-\d{2}$/.test(cells[6]) && rate > 0 && Number.isFinite(rate)) euro.set(cells[6], (euro.get(cells[6]) ?? new Map()).set(cells[2], rate));
   }
   const days: RateDays = new Map();
   for (const [date, perEuro] of euro) {
@@ -324,7 +328,11 @@ async function get<R extends RateResponse>(url: string, transport: RateTransport
  * ```ts
  * import { fetchBankOfCanada } from "@johnmorrisdotca/kinshu/rates";
  *
- * const csv = "CURRENCY,TIME_PERIOD,OBS_VALUE\nCAD,2026-11-20,1.6\nUSD,2026-11-20,1.15";
+ * const csv = [
+ *   "KEY,FREQ,CURRENCY,CURRENCY_DENOM,EXR_TYPE,EXR_SUFFIX,TIME_PERIOD,OBS_VALUE",
+ *   "EXR.D.CAD.EUR.SP00.A,D,CAD,EUR,SP00,A,2026-11-20,1.6",
+ *   "EXR.D.USD.EUR.SP00.A,D,USD,EUR,SP00,A,2026-11-20,1.15",
+ * ].join("\n");
  * const fetcher = async (url: string) => ({
  *   ok: true,
  *   status: 200,
@@ -350,7 +358,11 @@ export async function fetchBankOfCanada<R extends RateResponse>(range: RateRange
  * ```ts
  * import { fetchEuropeanCentralBank } from "@johnmorrisdotca/kinshu/rates";
  *
- * const csv = "CURRENCY,TIME_PERIOD,OBS_VALUE\nCAD,2026-11-20,1.6\nUSD,2026-11-20,1.15";
+ * const csv = [
+ *   "KEY,FREQ,CURRENCY,CURRENCY_DENOM,EXR_TYPE,EXR_SUFFIX,TIME_PERIOD,OBS_VALUE",
+ *   "EXR.D.CAD.EUR.SP00.A,D,CAD,EUR,SP00,A,2026-11-20,1.6",
+ *   "EXR.D.USD.EUR.SP00.A,D,USD,EUR,SP00,A,2026-11-20,1.15",
+ * ].join("\n");
  * const fetcher = async (url: string) => ({
  *   ok: true,
  *   status: 200,
@@ -376,7 +388,11 @@ export async function fetchEuropeanCentralBank<R extends RateResponse>(range: Ra
  * ```ts
  * import { fetchRates } from "@johnmorrisdotca/kinshu/rates";
  *
- * const csv = "CURRENCY,TIME_PERIOD,OBS_VALUE\nCAD,2026-11-20,1.6\nUSD,2026-11-20,1.15";
+ * const csv = [
+ *   "KEY,FREQ,CURRENCY,CURRENCY_DENOM,EXR_TYPE,EXR_SUFFIX,TIME_PERIOD,OBS_VALUE",
+ *   "EXR.D.CAD.EUR.SP00.A,D,CAD,EUR,SP00,A,2026-11-20,1.6",
+ *   "EXR.D.USD.EUR.SP00.A,D,USD,EUR,SP00,A,2026-11-20,1.15",
+ * ].join("\n");
  * const fetcher = async (url: string) => ({
  *   ok: true,
  *   status: 200,
@@ -436,25 +452,26 @@ export function completeDays(days: RateDays, codes: readonly string[]): RateDays
 export function reconcileRates(fetched: { primary: RateDays | null; backup: RateDays | null }, now = Date.now()) {
   const snapshots: RateSnapshot[] = [];
   const checks: RateCheck[] = [];
-  const primaryDates = [...(fetched.primary?.keys() ?? [])].sort();
-  const backupDates = [...(fetched.backup?.keys() ?? [])].filter(isWeekday).sort();
+  const byDate = (days: RateDays | null) => [...(days ?? [])].sort(([a], [b]) => a.localeCompare(b));
+  const primaryDays = byDate(fetched.primary);
   const lastPrimary = new Map<string, string>();
-  for (const date of primaryDates) for (const code of fetched.primary!.get(date)!.keys()) lastPrimary.set(code, date);
-  primaryDates.forEach((date) => {
-    for (const [code, rate] of fetched.primary!.get(date)!) {
+  for (const [date, day] of primaryDays) for (const code of day.keys()) lastPrimary.set(code, date);
+  for (const [date, day] of primaryDays) {
+    for (const [code, rate] of day) {
       const other = fetched.backup?.get(date)?.get(code);
       const differs = other !== undefined && Math.abs(other - rate) * 10_000 > rateToleranceBasisPoints * rate;
       if (other !== undefined) checks.push({ quoteCurrency: code, observedDate: date, primaryRateScaled: rate, backupRateScaled: other, status: differs ? "differ" : "agree" });
       if (!differs) snapshots.push({ source: rateSources.primary, quoteCurrency: code, observedDate: date, observedAt: observedAtFor(rateSources.primary, date, now), rateScaled: rate });
     }
-  });
-  backupDates.forEach((date) => {
+  }
+  for (const [date, day] of byDate(fetched.backup)) {
+    if (!isWeekday(date)) continue;
     const printed = fetched.primary?.get(date);
-    for (const [code, rate] of fetched.backup!.get(date)!) {
+    for (const [code, rate] of day) {
       if (printed?.has(code) || (!printed && date <= (lastPrimary.get(code) ?? ""))) continue;
       checks.push({ quoteCurrency: code, observedDate: date, primaryRateScaled: null, backupRateScaled: rate, status: "primary_missing" });
       snapshots.push({ source: rateSources.backup, quoteCurrency: code, observedDate: date, observedAt: observedAtFor(rateSources.backup, date, now), rateScaled: rate });
     }
-  });
+  }
   return { snapshots, checks };
 }

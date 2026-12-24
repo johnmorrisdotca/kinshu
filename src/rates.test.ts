@@ -55,17 +55,17 @@ describe("Bank of Canada", () => {
     const days = bankOfCanadaCadPer(valet, ["USD", "JPY", "GBP", "CAD"]);
     expect([...days.keys()]).toEqual(["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13"]);
     expect(days.get("2026-12-10")).toEqual(new Map([["USD", 1.4], ["JPY", 0.01], ["GBP", 1.8], ["CAD", 1]]));
-    expect(days.get("2026-12-11")!.has("GBP")).toBe(false);
+    expect(days.get("2026-12-11")?.has("GBP")).toBe(false);
     expect(days.get("2026-12-13")).toEqual(new Map([["CAD", 1]]));
   });
 
   it("works out units per US dollar, scaled, and skips days without the base", () => {
     const days = parseBankOfCanada(valet, usd);
     expect([...days.keys()]).toEqual(["2026-12-10", "2026-12-11"]);
-    expect(days.get("2026-12-11")!.get("CAD")).toBe(143_710_000);
-    expect(days.get("2026-12-11")!.get("JPY")).toBe(Math.round((1.4371 / 0.00891) * rateScale));
-    expect([...days.get("2026-12-11")!.keys()]).toEqual(["CAD", "JPY"]);
-    expect([...days.get("2026-12-10")!.keys()]).toEqual(["CAD", "JPY", "GBP", "HKD"]);
+    expect(days.get("2026-12-11")?.get("CAD")).toBe(143_710_000);
+    expect(days.get("2026-12-11")?.get("JPY")).toBe(Math.round((1.4371 / 0.00891) * rateScale));
+    expect([...(days.get("2026-12-11")?.keys() ?? [])]).toEqual(["CAD", "JPY"]);
+    expect([...(days.get("2026-12-10")?.keys() ?? [])]).toEqual(["CAD", "JPY", "GBP", "HKD"]);
   });
 
   it("can use Canadian dollars as the base and its own scale", () => {
@@ -95,9 +95,9 @@ describe("European Central Bank", () => {
   it("reads units per US dollar, scaled", () => {
     const days = parseEuropeanCentralBank(csv, usd);
     expect([...days.keys()]).toEqual(["2026-12-10"]);
-    expect(days.get("2026-12-10")!.get("CAD")).toBe(Math.round((1.54 / 1.1) * rateScale));
-    expect(days.get("2026-12-10")!.get("JPY")).toBe(Math.round((176 / 1.1) * rateScale));
-    expect(days.get("2026-12-10")!.has("GBP")).toBe(false);
+    expect(days.get("2026-12-10")?.get("CAD")).toBe(Math.round((1.54 / 1.1) * rateScale));
+    expect(days.get("2026-12-10")?.get("JPY")).toBe(Math.round((176 / 1.1) * rateScale));
+    expect(days.get("2026-12-10")?.has("GBP")).toBe(false);
   });
 
   it("can use the euro as the base or a quote", () => {
@@ -182,7 +182,7 @@ describe("reconcileRates", () => {
     const backup = days([["2026-12-11", [["CAD", 143_000_000]]], ["2026-12-12", [["CAD", 143_000_000]]], ["2026-12-13", [["CAD", 143_000_000]]], ["2026-12-14", [["CAD", 144_000_000]]]]);
     const result = reconcileRates({ primary: days([["2026-12-10", [["CAD", 143_000_000]]]]), backup }, now);
     expect(result.snapshots.map((row) => [row.source, row.observedDate])).toEqual([[rateSources.primary, "2026-12-10"], [rateSources.backup, "2026-12-11"], [rateSources.backup, "2026-12-14"]]);
-    expect(result.snapshots.at(-1)!.observedAt).toBe(now);
+    expect(result.snapshots.at(-1)?.observedAt).toBe(now);
     expect(result.checks.at(-1)).toEqual({ quoteCurrency: "CAD", observedDate: "2026-12-14", primaryRateScaled: null, backupRateScaled: 144_000_000, status: "primary_missing" });
   });
 
@@ -190,5 +190,14 @@ describe("reconcileRates", () => {
     expect(reconcileRates({ primary: null, backup: days([["2026-12-11", [["CAD", 1]]]]) }, now).snapshots).toHaveLength(1);
     expect(reconcileRates({ primary: null, backup: null }, now)).toEqual({ snapshots: [], checks: [] });
     expect(reconcileRates({ primary: days([["2026-12-10", [["CAD", 143_000_000]]]]), backup: null }).snapshots).toHaveLength(1);
+  });
+});
+
+describe("a rate that is not a number to keep", () => {
+  it("leaves out an infinite rate from either source", () => {
+    const body = { observations: [{ d: "2026-12-10", FXUSDCAD: { v: "Infinity" }, FXJPYCAD: { v: "0.01" } }] };
+    expect(parseBankOfCanada(body, { base: "CAD", quotes: ["USD", "JPY"] }).get("2026-12-10")?.has("USD")).toBe(false);
+    const line = "EXR.D.USD.EUR.SP00.A,D,USD,EUR,SP00,A,2026-12-10,Infinity";
+    expect(parseEuropeanCentralBank(`KEY\n${line}`, { base: "EUR", quotes: ["USD"] }).size).toBe(0);
   });
 });
