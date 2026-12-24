@@ -48,7 +48,7 @@ const parts = {
   head: `${familyHead({ id, title: "Kinshu 金種 — Currencies, cash and history", description: DESCRIPTION })}
     ${thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT })}`,
   icon,
-  header: familyHeader({ id, links: [{ href: "docs/index.html", say: "pageDocs" }] }),
+  header: familyHeader({ id, links: [{ href: "docs/index.html", say: "pageDocs" }, { href: "api.html", say: "pageApi" }] }),
   unreviewed: familyUnreviewed({ id }),
   footer: familyFooter({ id }),
   script: `<script>${FAMILY_SCRIPT}</script>

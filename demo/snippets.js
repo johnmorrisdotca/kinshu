@@ -31,7 +31,7 @@ const answer = ({ view, currency, amount, lang }, bang, indent = "") =>
         `const { exponent } = currency("${currency}")${bang};`,
         `const { cashMinor, pieces } = cashBreakdown(${amount}, "${currency}")${bang};`,
         `const list = pieces.map((piece) => \`\${piece.count} × \${money.format(fromMinor(piece.minor, exponent))}\`).join(", ");`,
-        `const text = \`${LEAD[lang]} \${money.format(fromMinor(cashMinor, exponent))}: \${list}\`;`,
+        `const text = \`${LEAD[lang]} \${money.format(fromMinor(cashMinor, exponent))}${lang === "ja" ? "：" : ": "}\${list}\`;`,
       ]
   ).join(`\n${indent}`);
 

@@ -23,7 +23,7 @@ function preview() {
     const { cashMinor, pieces } = cashBreakdown(at.amount, at.currency);
     const money = new Intl.NumberFormat("en", { style: "currency", currency: at.currency });
     const list = pieces.map((piece) => `${piece.count} × ${money.format(fromMinor(piece.minor, exponent))}`).join(", ");
-    text = `${LEAD[at.lang]} ${money.format(fromMinor(cashMinor, exponent))}: ${list}`;
+    text = `${LEAD[at.lang]} ${money.format(fromMinor(cashMinor, exponent))}${at.lang === "ja" ? "：" : ": "}${list}`;
   }
   // The panel draws the picture inside its own shadow, where the page's stylesheet does not reach.
   const box = document.createElement("p");

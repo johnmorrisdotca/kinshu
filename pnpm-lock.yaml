@@ -33,8 +33,8 @@ importers:
         specifier: 1.37.0
         version: 1.37.0(react@19.3.1)(svelte@5.61.1)(vue@3.5.47(typescript@5.9.3))
       '@johnmorrisdotca/kazoku-ui':
-        specifier: ^1.14.0
-        version: 1.14.0(esbuild@0.27.7)(marked@18.4.2)(pagefind@1.6.0)(typescript@5.9.3)
+        specifier: ^1.14.1
+        version: 1.14.1(esbuild@0.27.7)(marked@18.4.2)(pagefind@1.6.0)(typescript@5.9.3)
       '@johnmorrisdotca/kuni':
         specifier: 1.23.0
         version: 1.23.0
@@ -425,8 +425,8 @@ packages:
       vue:
         optional: true
 
-  '@johnmorrisdotca/kazoku-ui@1.14.0':
-    resolution: {integrity: sha512-SVHE4t7LSQQcQsdA0QTQISG+KDc9VJFd3BSRw+6g6+dlK6BH/t9EwywhqgsHtdtV4JkPmdB73oMXzS/IHrDJoQ==}
+  '@johnmorrisdotca/kazoku-ui@1.14.1':
+    resolution: {integrity: sha512-Et+DJejxSfyP5+pMY41hSp6F+Hy+58rby1omDCd9xL8tzIQ99EK73ttxhMWh2vyAQniArbTfb9FhcB+SF8g6mA==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -1982,7 +1982,7 @@ snapshots:
       svelte: 5.61.1
       vue: 3.5.47(typescript@5.9.3)
 
-  '@johnmorrisdotca/kazoku-ui@1.14.0(esbuild@0.27.7)(marked@18.4.2)(pagefind@1.6.0)(typescript@5.9.3)':
+  '@johnmorrisdotca/kazoku-ui@1.14.1(esbuild@0.27.7)(marked@18.4.2)(pagefind@1.6.0)(typescript@5.9.3)':
     optionalDependencies:
       esbuild: 0.27.7
       marked: 18.4.2
