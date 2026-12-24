@@ -1,3 +1,4 @@
+import process from "node:process";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
@@ -139,4 +140,19 @@ test("The embed page checks what its address says", async ({ page }) => {
   await expect(page.locator("#result")).toContainText("Legal tender in");
   await expect(page.locator("#map svg.chizu")).toBeVisible();
   await checkAccessibility(page);
+});
+
+// The pictures are taken on Linux, as the CI runs them.
+test("The Cash view looks as it did", async ({ page }) => {
+  test.skip(process.platform !== "linux", "The pictures are Linux ones.");
+  await expect(page.locator("#flag img")).toBeVisible();
+  await expect(page).toHaveScreenshot("cash.png");
+});
+
+test("The embed page looks as it did", async ({ page }) => {
+  test.skip(process.platform !== "linux", "The pictures are Linux ones.");
+  await page.setViewportSize({ width: 480, height: 420 });
+  await page.goto("/embed.html?view=cash&currency=CAD&amount=185.07");
+  await expect(page.locator("#money li")).toHaveCount(6);
+  await expect(page).toHaveScreenshot("embed.png");
 });
