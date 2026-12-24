@@ -198,3 +198,5 @@ kazoku-page-header {
 :root {
   --muted: #656962;
 }
+/* On a small phone the links, the language and the menu keep to one row in both languages. */
+@media (max-width: 389px) { header nav a { padding: 0 2px; } }

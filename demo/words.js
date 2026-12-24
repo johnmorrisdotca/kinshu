@@ -35,7 +35,7 @@ export const WORDS = {
   ja: {
     pitch: "どの通貨でも、紙幣と硬貨、使える国・地域、歴史を調べられます。",
     name: "「金種（きんしゅ）」は、紙幣や硬貨の種類のことです。",
-    nameLink: "名前について（英語）",
+    nameLink: "名前について",
     pageDocs: "ドキュメント",
     pageApi: "API",
     views: "表示",
