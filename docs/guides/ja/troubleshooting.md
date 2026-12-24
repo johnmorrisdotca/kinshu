@@ -15,7 +15,7 @@ description: 関数が null を返す、エラーになる、予想と違う結�
 
 ## RangeError になる
 
-`toMinor` には有限の数を渡してください。`breakdown` と `cashRound` には、補助単位の整数を渡してください。入力された値は、渡す前に確認してください。
+`toMinor` には有限の数を、`breakdown` と `cashRound` には補助単位の整数を渡してください。三つとも、補助単位で `Number.MAX_SAFE_INTEGER` を超える金額は受け付けません。`issuesAt` と `issueStanding` には、`YYYY`、`YYYY-MM`、`YYYY-MM-DD` の形の日付を渡してください。入力された値は、渡す前に確認してください。
 
 ## 現金の金額が正確な金額と違う
 

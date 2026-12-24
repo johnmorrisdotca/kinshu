@@ -15,7 +15,7 @@ The code is not legal tender anywhere now. Old codes such as `FRF` appear only i
 
 ## A RangeError
 
-`toMinor` needs a finite amount, and `breakdown` and `cashRound` need whole numbers of minor units. Check what a reader typed before you pass it on.
+`toMinor` needs a finite amount, and `breakdown` and `cashRound` need whole numbers of minor units. All three refuse an amount past `Number.MAX_SAFE_INTEGER` minor units. `issuesAt` and `issueStanding` need a date written `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. Check what a reader typed before you pass it on.
 
 ## The cash amount differs from the exact amount
 
