@@ -14,11 +14,13 @@ function assertFinite(amount: number): void {
 }
 
 /**
- * The minor-unit integer for an amount. 1.85 dollars is 185.
+ * The minor-unit integer for an amount. 1.85 dollars is 185. A half rounds away from zero,
+ * judged on the digits of the number as written: 1.005 dollars is 101.
  *
  * @param amount - A finite amount in major units.
  * @param exponent - The currency's minor-unit digits.
  * @returns The amount in minor units, a whole number.
+ * @throws RangeError when the amount or the exponent is out of range, or the answer is past `Number.MAX_SAFE_INTEGER`.
  * @example
  * ```ts
  * import { toMinor } from "@johnmorrisdotca/kinshu";
@@ -29,7 +31,16 @@ function assertFinite(amount: number): void {
 export function toMinor(amount: number, exponent: number): number {
   assertFinite(amount);
   assertExponent(exponent);
-  return Math.round(amount * 10 ** exponent);
+  const scaled = Math.abs(amount) * 10 ** exponent;
+  let minor = Math.round(scaled);
+  // A product this near a half can round the wrong way (1.005 * 100 is 100.49999999999999), so there the
+  // decimal point is moved in the text instead, which is slower.
+  if (minor !== scaled && Math.abs(scaled - Math.floor(scaled) - 0.5) <= scaled * 4 * Number.EPSILON) {
+    const [digits, power = "0"] = String(Math.abs(amount)).split("e");
+    minor = Math.round(Number(`${digits}e${Number(power) + exponent}`));
+  }
+  if (minor > Number.MAX_SAFE_INTEGER) throw new RangeError("amount is too large to count in minor units");
+  return amount < 0 && minor !== 0 ? -minor : minor;
 }
 
 /**
@@ -66,13 +77,12 @@ export function fromMinor(minor: number, exponent: number): number {
  * ```
  */
 export function cashRound(minor: number, increment: number): number {
-  if (!Number.isInteger(minor)) throw new RangeError("minor must be an integer");
+  if (!Number.isSafeInteger(minor)) throw new RangeError("minor must be a safe integer");
   if (!Number.isInteger(increment) || increment < 1) throw new RangeError("increment must be a positive integer");
-  if (increment === 1) return minor;
-  const sign = minor < 0 ? -1 : 1;
+  if (increment === 1) return minor + 0;
   const absolute = Math.abs(minor);
   const remainder = absolute % increment;
   const towardZero = absolute - remainder;
   const rounded = remainder * 2 >= increment ? towardZero + increment : towardZero;
-  return sign * rounded;
+  return minor < 0 && rounded !== 0 ? -rounded : rounded;
 }

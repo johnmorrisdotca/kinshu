@@ -46,3 +46,24 @@ describe("minor", () => {
     }
   });
 });
+
+describe("minor, the digits as written", () => {
+  it.each([[1.005, 101], [2.675, 268], [1.0049, 100], [-1.005, -101], [0.125, 13], [-0.125, -13], [1e-7, 0]])("counts %s in cents", (amount, minor) => {
+    expect(toMinor(amount, 2)).toBe(minor);
+  });
+
+  it("never answers minus zero", () => {
+    expect(toMinor(-0.001, 2)).toBe(0);
+    expect(toMinor(-0, 2)).toBe(0);
+    expect(cashRound(-1, 5)).toBe(0);
+    expect(cashRound(-0, 1)).toBe(0);
+  });
+
+  it("refuses an amount that cannot be counted to the minor unit", () => {
+    expect(toMinor(Number.MAX_SAFE_INTEGER, 0)).toBe(Number.MAX_SAFE_INTEGER);
+    expect(() => toMinor(Number("90071992547409.93"), 2)).toThrow(RangeError);
+    expect(() => toMinor(1e308, 2)).toThrow(RangeError);
+    expect(() => toMinor(-1e21, 0)).toThrow(RangeError);
+    expect(() => cashRound(2 ** 60, 100)).toThrow(RangeError);
+  });
+});

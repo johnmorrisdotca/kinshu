@@ -2,8 +2,10 @@ import type { CountedPiece, Piece } from "./types";
 
 /**
  * Counts pieces that sum to a minor-unit amount, largest first. The piece list is the caller's:
- * a till passes its own drawer. Pieces that are not needed are left out. Any remainder smaller
- * than the smallest piece is not a piece.
+ * a till passes its own drawer. Pieces that are not needed are left out. A negative amount counts
+ * the same pieces as the positive one. What the pieces cannot make is left out: add up the answer
+ * to see it. Largest first suits issued money; an unusual drawer (60 from 50s and 20s) can miss a
+ * sum that other counts would make.
  *
  * @param minor - The amount in minor units.
  * @param pieces - The notes and coins at hand.
@@ -16,7 +18,7 @@ import type { CountedPiece, Piece } from "./types";
  * ```
  */
 export function breakdown(minor: number, pieces: readonly Piece[]): CountedPiece[] {
-  if (!Number.isInteger(minor)) throw new RangeError("minor must be an integer");
+  if (!Number.isSafeInteger(minor)) throw new RangeError("minor must be a safe integer");
   let left = Math.abs(minor);
   const ordered = [...pieces].sort((a, b) => b.minor - a.minor);
   const counts: CountedPiece[] = [];
