@@ -1,0 +1,12 @@
+{
+  "job": "currency identity, minor units, cash breakdown",
+  "pitch": {
+    "en": "Look up any currency: its notes and coins, where it is used, and its past.",
+    "ja": "どの通貨でも、紙幣と硬貨、使われている場所、昔のことを調べられます。"
+  },
+  "name": {
+    "en": "Kinshu (金種) is the Japanese word for the kinds of notes and coins.",
+    "ja": "「金種（きんしゅ）」は、紙幣や硬貨の種類のことです。"
+  },
+  "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%232f5d4a'/%3E%3Ccircle cx='50' cy='50' r='32' fill='none' stroke='%23e0b43b' stroke-width='6'/%3E%3Ctext x='50' y='65' font-size='42' text-anchor='middle' fill='%23f3efe4'%3E金%3C/text%3E%3C/svg%3E"
+}

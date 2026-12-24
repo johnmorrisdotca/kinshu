@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use Kinshu in your work, please cite it as below."
+title: "Kinshu 金種: currency identity, minor units, cash breakdown and legal tender"
+type: software
+authors:
+  - family-names: Morris
+    given-names: John
+license: MIT
+repository-code: "https://github.com/johnmorrisdotca/kinshu"
+url: "https://johnmorrisdotca.github.io/kinshu/"
+version: 0.4.0
+date-released: 2026-12-22
+keywords:
+  - currency
+  - iso-4217
+  - cash
+  - denominations
+  - money
+  - typescript
+  - currency-code
+  - currency-symbol
+  - currency-names
+  - minor-units
+  - cash-breakdown
+  - change-calculator
+  - coins
+  - banknotes
+  - legal-tender
+  - cash-rounding
+  - exchange-rates
+  - cross-rates
+  - currency-history
+  - redenomination
+  - demonetization
+  - bitcoin
+  - cldr
+  - i18n
+  - japanese
+  - french
+  - zero-dependencies
+  - yen
+  - dollar
+  - euro
+  - pound
+  - 通貨
+  - お金
+  - 金種
+  - 硬貨
+  - 紙幣
+  - 為替レート
