@@ -8,10 +8,7 @@ import type { Issue, IssueStanding, PieceKind } from "./types";
 const KNOWN = new Set(ISSUE_FACTS.map((issue) => `${issue.code}:${issue.kind}:${issue.minor}`));
 
 function listedName(code: string, minor: number, kind: PieceKind): string {
-  const exponent = currency(code)?.exponent ?? 0;
-  const major = fromMinor(minor, exponent);
-  const amount = Number.isInteger(major) ? String(major) : String(major);
-  return `${amount} ${kind}`;
+  return `${fromMinor(minor, currency(code)?.exponent ?? 0)} ${kind}`;
 }
 
 function listedFromCash(): Issue[] {
@@ -65,28 +62,27 @@ function endOf(value: string): string {
   return value;
 }
 
-function querySpan(on: string): { start: string; end: string } {
-  if (/^\d{4}$/.test(on)) return { start: `${on}-01-01`, end: `${on}-12-31` };
-  if (/^\d{4}-\d{2}$/.test(on)) return { start: `${on}-01`, end: endOf(on) };
-  return { start: on, end: on };
+const PADDED = /^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$/;
+// Also a month or day without its zero, and a day followed by a time or a zone.
+const LOOSE = /^(\d{4})(?:-(0?[1-9]|1[0-2])(?:-(0?[1-9]|[12]\d|3[01])(?:(?:[Tt ]|Z|[+-]\d).*)?)?)?$/;
+
+interface Span {
+  start: string;
+  end: string;
 }
 
-/**
- * Where this denomination stood on a year (`1980`) or a day (`1980-07-01`).
- *
- * @param issue - One note or coin.
- * @param on - A year, a month or a day.
- * @returns Where it stood then.
- * @example
- * ```ts
- * import { issueStanding, issues } from "@johnmorrisdotca/kinshu";
- *
- * const [note] = issues("CAD");
- * if (note) console.log(note.name, issueStanding(note, "1980"));
- * ```
- */
-export function issueStanding(issue: Omit<Issue, "tags">, on: string): IssueStanding {
-  const span = querySpan(on);
+function spanOf(on: string): Span {
+  let written = String(on);
+  if (!PADDED.test(written)) {
+    const found = LOOSE.exec(written.trim());
+    if (found === null) throw new RangeError("the date must be written YYYY, YYYY-MM or YYYY-MM-DD");
+    written = found.slice(1).filter((part) => part !== undefined).map((part) => part.padStart(2, "0")).join("-");
+  }
+  if (written.length === 10) return { start: written, end: written };
+  return { start: startOf(written), end: endOf(written) };
+}
+
+function standingIn(issue: Omit<Issue, "tags">, span: Span): IssueStanding {
   if (issue.asOf) {
     return span.end < `${issue.asOf.slice(0, 4)}-01-01` ? "unlisted" : "issued";
   }
@@ -101,6 +97,25 @@ export function issueStanding(issue: Omit<Issue, "tags">, on: string): IssueStan
   if (tenderEnd && span.start > tenderEnd) return issue.honoured ? "honoured" : "ended";
   if (printEnd && span.start > printEnd) return "unknown";
   return "unknown";
+}
+
+/**
+ * Where this denomination stood on a year (`1980`) or a day (`1980-07-01`).
+ *
+ * @param issue - One note or coin.
+ * @param on - A year, a month or a day.
+ * @returns Where it stood then.
+ * @throws RangeError when `on` is not a date.
+ * @example
+ * ```ts
+ * import { issueStanding, issues } from "@johnmorrisdotca/kinshu";
+ *
+ * const [note] = issues("CAD");
+ * if (note) console.log(note.name, issueStanding(note, "1980"));
+ * ```
+ */
+export function issueStanding(issue: Omit<Issue, "tags">, on: string): IssueStanding {
+  return standingIn(issue, spanOf(on));
 }
 
 /**
@@ -127,6 +142,7 @@ export function issues(code?: string): readonly Issue[] {
  * @param code - A currency code.
  * @param on - A year, a month or a day.
  * @returns The pieces that were legal tender then.
+ * @throws RangeError when `on` is not a date.
  * @example
  * ```ts
  * import { issuesAt } from "@johnmorrisdotca/kinshu";
@@ -135,8 +151,9 @@ export function issues(code?: string): readonly Issue[] {
  * ```
  */
 export function issuesAt(code: string, on: string): readonly Issue[] {
+  const span = spanOf(on);
   return issues(code).filter((issue) => {
-    const standing = issueStanding(issue, on);
+    const standing = standingIn(issue, span);
     return standing === "issued" || standing === "tender";
   });
 }

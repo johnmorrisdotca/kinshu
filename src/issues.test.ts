@@ -110,3 +110,21 @@ describe("issues at a year", () => {
     expect(issueStanding({ ...undated, stillTender: true }, "2012")).toBe("tender");
   });
 });
+
+describe("the date asked about", () => {
+  it.each(["", "abc", "80", "01/07/1980", "1980-13", "1980-07-32"])("refuses %j", (on) => {
+    expect(() => issuesAt("CAD", on)).toThrow(RangeError);
+    const [note] = issues("CAD");
+    assert.isDefined(note);
+    expect(() => issueStanding(note, on)).toThrow(RangeError);
+  });
+
+  it("reads a month and a day written without the zero, and the day of a timestamp", () => {
+    expect(issuesAt("CAD", "2021-1-1")).toEqual(issuesAt("CAD", "2021-01-01"));
+    expect(issuesAt("CAD", "2020-12-31T23:00:00Z")).toEqual(issuesAt("CAD", "2020-12-31"));
+    expect(issuesAt("CAD", "2012-5")).toEqual(issuesAt("CAD", "2012-05"));
+    for (const on of ["2020-12-31 23:00", "2020-12-31Z", "2020-12-31+09:00", "2020-12-31\n"]) {
+      expect(issuesAt("CAD", on), on).toEqual(issuesAt("CAD", "2020-12-31"));
+    }
+  });
+});
