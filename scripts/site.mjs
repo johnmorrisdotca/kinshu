@@ -8,6 +8,7 @@ import { buildFamilyParts, familyCssPath } from "@johnmorrisdotca/kazoku-ui/fami
 import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
+import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const [flag, port, ...extra] = process.argv.slice(2);
 if (flag !== undefined && (flag !== "--port" || !/^78(7[5-9]|[89]\d)$/.test(port ?? "") || extra.length > 0)) {
@@ -16,6 +17,7 @@ if (flag !== undefined && (flag !== "--port" || !/^78(7[5-9]|[89]\d)$/.test(port
 
 const id = "kinshu";
 const DESCRIPTION = "Look up any currency: its notes and coins, where it is used, and its past.";
+const ALT = "Kinshu: a world map with Japan coloured, beside 18,886 yen laid out as notes and coins.";
 const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%232f5d4a'/%3E%3Ccircle cx='50' cy='50' r='32' fill='none' stroke='%23e0b43b' stroke-width='6'/%3E%3Ctext x='50' y='65' font-size='42' text-anchor='middle' fill='%23f3efe4'%3E金%3C/text%3E%3C/svg%3E";
 const HEADER = {
   en: { name: "Kinshu 金種", what: "Currencies, their cash and their history", description: DESCRIPTION },
@@ -43,7 +45,8 @@ writeFileSync("site/family.css", readFileSync(familyCssPath(), "utf8"));
 
 // Each <!-- family:key --> and <!--frame:key--> in demo/index.html and demo/embed.html is replaced by the text below.
 const parts = {
-  head: familyHead({ id, title: "Kinshu 金種 — Currencies, cash and history", description: DESCRIPTION }),
+  head: `${familyHead({ id, title: "Kinshu 金種 — Currencies, cash and history", description: DESCRIPTION })}
+    ${thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT })}`,
   icon,
   header: familyHeader({ id, links: [{ href: "docs/index.html", say: "pageDocs" }] }),
   unreviewed: familyUnreviewed({ id }),
@@ -73,6 +76,7 @@ await build({
   logLevel: "warning",
 });
 await buildFamilyParts("site");
+publishThumbnails(".", "site");
 console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
 
 if (port !== undefined) {

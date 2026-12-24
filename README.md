@@ -1,3 +1,5 @@
+<p align="center"><a href="https://johnmorrisdotca.github.io/kinshu/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kinshu/main/docs/images/thumbnail-dark.png"><img src="https://raw.githubusercontent.com/johnmorrisdotca/kinshu/main/docs/images/thumbnail.png" alt="Kinshu: a world map with Japan coloured, beside 18,886 yen laid out as notes and coins." width="1200"></picture></a></p>
+
 # Kinshu 金種
 
 [Demo / デモ](https://johnmorrisdotca.github.io/kinshu/) · [Docs / ドキュメント](https://johnmorrisdotca.github.io/kinshu/docs/)

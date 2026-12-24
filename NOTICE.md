@@ -15,8 +15,8 @@ are written for this package and cite the page they were checked against.
 | Notes, coins and the everyday amount for CAD, USD, JPY, GBP, EUR, THB, KRW and CNY | Written for this package from the central-bank page named on each cash file, checked 2026-11-20 | MIT |
 | Exchange rates in `kinshu/rates` | Code only. The package reads the Bank of Canada's Valet daily averages and the European Central Bank's euro reference rates when you call it, and stores none. The Bank asks to be named as the source (https://www.bankofcanada.ca/terms/, read 2026-12-15). | MIT for the code |
 | El Salvador's bitcoin row | Decreto Legislativo No. 199, 29 January 2025, Diario Oficial 30 January 2025, as published by the Salvadoran courts | A citation. The row is MIT. |
-| World map in the demo screenshots | `@johnmorrisdotca/chizu` 2.4.0: Natural Earth 5.1.2 admin-0 countries at 1:110m, with the smallest countries as dots placed from the 1:50m outlines | Public domain. Chizu's renderer is MIT. |
-| Japan's flag in the demo screenshot | `@johnmorrisdotca/hata` 1.37.0, the `flag-icons` 7.5.0 4:3 drawing for `JP` | MIT, copyright © 2013 Panayiotis Lipiridis. Hata's `NOTICE.md` gives the terms. |
+| World map in the demo screenshot and the link-sharing pictures (`docs/images/`) | `@johnmorrisdotca/chizu` 2.4.0: Natural Earth 5.1.2 admin-0 countries at 1:110m, with the smallest countries as dots placed from the 1:50m outlines | Public domain. Chizu's renderer is MIT. |
+| Japan's flag in the demo screenshot and the link-sharing pictures | `@johnmorrisdotca/hata` 1.37.0, the `flag-icons` 7.5.0 4:3 drawing for `JP` | MIT, copyright © 2013 Panayiotis Lipiridis. Hata's `NOTICE.md` gives the terms. |
 
 ## Unicode CLDR
 
