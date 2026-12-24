@@ -6,7 +6,8 @@
     "useIgnoreFile": true
   },
   "files": {
-    "ignoreUnknown": false
+    "ignoreUnknown": false,
+    "includes": ["**", "!**/*.vue", "!**/*.svelte", "!scripts/check-standard.mjs"]
   },
   "formatter": {
     "enabled": false,
@@ -111,7 +112,7 @@
       }
     },
     {
-      "includes": ["scripts/**/*.mjs", "demo/**/*.js", "tsup.config.ts", "vitest.config.ts"],
+      "includes": ["scripts/**/*.mjs", "demo/**/*.js", "examples/**/*.{ts,js,mjs,tsx}", "tsup.config.ts", "vitest.config.ts"],
       "javascript": {
         "globals": [
           "document",
@@ -122,9 +123,17 @@
           "Intl",
           "customElements",
           "URL",
+          "URLSearchParams",
+          "MutationObserver",
+          "Option",
+          "location",
           "window"
         ]
       }
+    },
+    {
+      "includes": ["examples/**"],
+      "linter": { "rules": { "style": { "noNonNullAssertion": "off" } } }
     }
   ],
   "assist": {

@@ -8,7 +8,16 @@ import { thb } from "./thb";
 import { usd } from "./usd";
 import type { CashSet } from "../types";
 
-/** The cash files checked by hand. Every other currency has identity and tender places, and no pieces yet. */
+/**
+ * The cash files checked by hand. Every other currency has identity and tender places, and no pieces yet.
+ *
+ * @example
+ * ```ts
+ * import { CASH } from "@johnmorrisdotca/kinshu";
+ *
+ * console.log(Object.keys(CASH));
+ * ```
+ */
 export const CASH: Readonly<Record<string, CashSet>> = {
   CAD: cad,
   USD: usd,

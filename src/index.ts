@@ -37,6 +37,16 @@ export type {
   WithdrawnCash,
 } from "./types";
 
+/**
+ * The package's version.
+ *
+ * @example
+ * ```ts
+ * import { VERSION } from "@johnmorrisdotca/kinshu";
+ *
+ * console.log(VERSION);
+ * ```
+ */
 export const VERSION = "0.4.0";
 
 function piecesOf(cash: CashSet): Piece[] {
@@ -49,6 +59,16 @@ function piecesOf(cash: CashSet): Piece[] {
 /**
  * The exact amount, the cash-rounded amount, and the notes and coins.
  * Null when that currency has no checked cash file yet.
+ *
+ * @param amount - The amount in major units.
+ * @param code - An ISO 4217 code.
+ * @returns The breakdown, or null when the currency has no checked cash file.
+ * @example
+ * ```ts
+ * import { cashBreakdown } from "@johnmorrisdotca/kinshu";
+ *
+ * console.log(cashBreakdown(100.02, "CAD")?.cashMinor);
+ * ```
  */
 export function cashBreakdown(amount: number, code: string): CashBreakdown | null {
   const item = currency(code);
@@ -64,7 +84,18 @@ export function cashBreakdown(amount: number, code: string): CashBreakdown | nul
   };
 }
 
-/** Identity, tender places, and the cash file when one has been checked. */
+/**
+ * Identity, tender places, and the cash file when one has been checked.
+ *
+ * @param code - An ISO 4217 code.
+ * @returns The currency and its cash file (null when unchecked), or null for an unknown code.
+ * @example
+ * ```ts
+ * import { quote } from "@johnmorrisdotca/kinshu";
+ *
+ * console.log(quote("JPY")?.cash?.everyday);
+ * ```
+ */
 export function quote(code: string): (Currency & { cash: CashSet | null }) | null {
   const item = currency(code);
   if (item === null) return null;

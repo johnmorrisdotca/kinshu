@@ -71,7 +71,20 @@ function querySpan(on: string): { start: string; end: string } {
   return { start: on, end: on };
 }
 
-/** Where this denomination stood on a year (`1980`) or a day (`1980-07-01`). */
+/**
+ * Where this denomination stood on a year (`1980`) or a day (`1980-07-01`).
+ *
+ * @param issue - One note or coin.
+ * @param on - A year, a month or a day.
+ * @returns Where it stood then.
+ * @example
+ * ```ts
+ * import { issueStanding, issues } from "@johnmorrisdotca/kinshu";
+ *
+ * const [note] = issues("CAD");
+ * if (note) console.log(note.name, issueStanding(note, "1980"));
+ * ```
+ */
 export function issueStanding(issue: Omit<Issue, "tags">, on: string): IssueStanding {
   const span = querySpan(on);
   if (issue.asOf) {
@@ -90,14 +103,37 @@ export function issueStanding(issue: Omit<Issue, "tags">, on: string): IssueStan
   return "unknown";
 }
 
-/** Every recorded note and coin, including ones a past year must not assume. */
+/**
+ * Every recorded note and coin, including ones a past year must not assume.
+ *
+ * @param code - A currency code. Leave it out for every currency.
+ * @returns The rows.
+ * @example
+ * ```ts
+ * import { issues } from "@johnmorrisdotca/kinshu";
+ *
+ * console.log(issues("JPY").length);
+ * ```
+ */
 export function issues(code?: string): readonly Issue[] {
   if (code === undefined) return everyIssue();
   const key = code.toUpperCase();
   return everyIssue().filter((issue) => issue.code === key);
 }
 
-/** Notes and coins that were legal tender on that year or day. */
+/**
+ * Notes and coins that were legal tender on that year or day.
+ *
+ * @param code - A currency code.
+ * @param on - A year, a month or a day.
+ * @returns The pieces that were legal tender then.
+ * @example
+ * ```ts
+ * import { issuesAt } from "@johnmorrisdotca/kinshu";
+ *
+ * console.log(issuesAt("CAD", "1980").map((issue) => issue.name));
+ * ```
+ */
 export function issuesAt(code: string, on: string): readonly Issue[] {
   return issues(code).filter((issue) => {
     const standing = issueStanding(issue, on);

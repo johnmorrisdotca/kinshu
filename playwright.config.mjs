@@ -1,9 +1,9 @@
 import process from "node:process";
 import { defineConfig, devices } from "@playwright/test";
 
-const port = process.env.KINSHU_TEST_PORT;
-if (port !== "7895" && port !== "7896") {
-  throw new Error("Set KINSHU_TEST_PORT to 7895 or 7896 before running the demo tests.");
+const port = process.env.KINSHU_TEST_PORT ?? "7876";
+if (!/^78(7[5-9]|[89]\d)$/.test(port)) {
+  throw new Error("KINSHU_TEST_PORT must be a port from 7875 to 7899.");
 }
 
 const origin = `http://127.0.0.1:${port}`;
@@ -17,7 +17,7 @@ export default defineConfig({
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1120, height: 900 } } }],
   webServer: {
     command: `pnpm site --port ${port}`,
-    url: `${origin}/site/`,
+    url: `${origin}/`,
     reuseExistingServer: false,
   },
 });

@@ -6,7 +6,19 @@ interface PartsCurrency {
   exponent: number;
 }
 
-/** Splits an amount into the sign, the whole digits, and the fraction. The fraction is absent at exponent 0. */
+/**
+ * Splits an amount into the sign, the whole digits, and the fraction. The fraction is absent at exponent 0.
+ *
+ * @param amount - The amount in major units.
+ * @param currency - Its sign and minor-unit digits.
+ * @returns The sign, the whole digits and the fraction.
+ * @example
+ * ```ts
+ * import { parts } from "@johnmorrisdotca/kinshu";
+ *
+ * console.log(parts(185.07, { symbol: "$", exponent: 2 }));
+ * ```
+ */
 export function parts(amount: number, currency: PartsCurrency): MoneyParts {
   const minor = toMinor(amount, currency.exponent);
   const negative = minor < 0;

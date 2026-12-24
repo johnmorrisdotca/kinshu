@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     container: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:3f936b2fe433744e8e63bb238a2659b9eb1fdd201d7aa65e4c43f2a84726f97c
     env:
-      KINSHU_TEST_PORT: '7895'
+      KINSHU_TEST_PORT: '7876'
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -33,3 +33,17 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Demo smoke tests, screenshots and axe
         run: pnpm test:demo --update-snapshots=none
+
+  usage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Every way of using the package, built and opened as npm packs it
+        run: pnpm test:usage

@@ -33,8 +33,30 @@ const DEFINITIONS = [
     search: { en: ["redenominations", "currency conversion", "currency unit change"], ja: ["デノミ", "でのみ", "denomi"], fr: ["redénomination", "conversion monétaire"] } },
 ] as const;
 
+/**
+ * The id of a tag.
+ *
+ * @example
+ * ```ts
+ * import { findCurrencyRecords, type CurrencyTagId } from "@johnmorrisdotca/kinshu";
+ *
+ * const id: CurrencyTagId = "banknote";
+ * console.log(findCurrencyRecords("", { tag: id }).length);
+ * ```
+ */
 export type CurrencyTagId = (typeof DEFINITIONS)[number]["id"];
 
+/**
+ * A tag's names and search words.
+ *
+ * @example
+ * ```ts
+ * import { TAGS, type CurrencyTag } from "@johnmorrisdotca/kinshu";
+ *
+ * const first: CurrencyTag | undefined = TAGS[0];
+ * console.log(first?.en, first?.ja);
+ * ```
+ */
 export interface CurrencyTag extends TagNames {
   readonly id: CurrencyTagId;
   readonly reading: string;
@@ -42,6 +64,16 @@ export interface CurrencyTag extends TagNames {
   readonly search: { readonly [Locale in keyof TagNames]: readonly string[] };
 }
 
+/**
+ * Every tag, with its names in three languages.
+ *
+ * @example
+ * ```ts
+ * import { TAGS } from "@johnmorrisdotca/kinshu";
+ *
+ * console.log(TAGS.map((tag) => tag.id));
+ * ```
+ */
 export const TAGS: readonly CurrencyTag[] = DEFINITIONS;
 
 const PARENTS = new Map(TAGS.map(({ id, parent }) => [id, parent]));

@@ -9,6 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/johnmorrisdotca/kinshu.git"
   },
+  "homepage": "https://johnmorrisdotca.github.io/kinshu/",
   "bugs": {
     "url": "https://github.com/johnmorrisdotca/kinshu/issues"
   },
@@ -98,20 +99,45 @@
     "test": "vitest run",
     "test:demo": "playwright test",
     "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm test --coverage",
-    "site": "pnpm build && node scripts/site.mjs"
+    "site": "pnpm build && node scripts/site.mjs",
+    "pictures": "pnpm site && node scripts/thumbnail.mjs",
+    "docs:site": "pnpm site && kazoku-docs-site build",
+    "docs:check": "pnpm build && kazoku-docs-site check",
+    "family:readme": "kazoku-family-readme",
+    "test:usage": "pnpm build && pnpm site && node scripts/check-usage.mjs",
+    "check:standard": "node scripts/check-standard.mjs"
   },
   "devDependencies": {
+    "@angular/common": "^22.2.4",
+    "@angular/compiler": "^22.2.4",
+    "@angular/core": "^22.2.4",
+    "@angular/platform-browser": "^22.2.4",
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.10",
     "@johnmorrisdotca/chizu": "2.4.0",
     "@johnmorrisdotca/hata": "1.37.0",
+    "@johnmorrisdotca/kazoku-ui": "^1.14.1",
     "@johnmorrisdotca/kuni": "1.23.0",
     "@playwright/test": "1.65.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-vue": "^6.0.10",
     "@vitest/coverage-v8": "4.1.12",
     "esbuild": "0.27.7",
+    "marked": "^18.0.0",
+    "pagefind": "^1.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rxjs": "^7.8.2",
+    "svelte": "^5.57.3",
     "tsup": "^8.5.0",
     "typescript": "~5.9.0",
-    "vitest": "4.1.12"
+    "vite": "^8.3.8",
+    "vitest": "4.1.12",
+    "vue": "^3.5.44",
+    "webpack": "^5.112.2",
+    "webpack-cli": "^7.3.1"
   },
   "publishConfig": { "access": "public" },
   "packageManager": "pnpm@10.34.10"

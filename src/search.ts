@@ -5,6 +5,17 @@ import { issues } from "./issues";
 import { type CurrencyTagId, TAGS } from "./tags";
 import type { Currency, Issue, Redenomination, Tenure, WithdrawnCash } from "./types";
 
+/**
+ * One record found, and what kind it is.
+ *
+ * @example
+ * ```ts
+ * import { findCurrencyRecords, type CurrencyRecordMatch } from "@johnmorrisdotca/kinshu";
+ *
+ * const match: CurrencyRecordMatch | undefined = findCurrencyRecords("yen")[0];
+ * console.log(match?.kind);
+ * ```
+ */
 export type CurrencyRecordMatch =
   | { readonly kind: "currency"; readonly record: Currency }
   | { readonly kind: "tenure"; readonly record: Tenure }
@@ -12,6 +23,17 @@ export type CurrencyRecordMatch =
   | { readonly kind: "withdrawal"; readonly record: WithdrawnCash }
   | { readonly kind: "redenomination"; readonly record: Redenomination };
 
+/**
+ * What to narrow a search by.
+ *
+ * @example
+ * ```ts
+ * import { findCurrencyRecords, type CurrencySearchOptions } from "@johnmorrisdotca/kinshu";
+ *
+ * const options: CurrencySearchOptions = { kind: "issue", code: "JPY" };
+ * console.log(findCurrencyRecords("", options).length);
+ * ```
+ */
 export interface CurrencySearchOptions {
   readonly kind?: CurrencyRecordMatch["kind"];
   /** Match either currency code on a redenomination. */
@@ -88,7 +110,19 @@ function makeIndex(): SearchEntry[] {
 
 let index: readonly SearchEntry[] | undefined;
 
-/** Browse tagged currency records. Exact codes and names come first. An empty query browses all records. */
+/**
+ * Browse tagged currency records. Exact codes and names come first. An empty query browses all records.
+ *
+ * @param text - Words to look for; empty for everything.
+ * @param options - Kind, currency, place and tags to narrow by.
+ * @returns The matches.
+ * @example
+ * ```ts
+ * import { findCurrencyRecords } from "@johnmorrisdotca/kinshu";
+ *
+ * console.log(findCurrencyRecords("yen", { kind: "currency" }).length);
+ * ```
+ */
 export function findCurrencyRecords(text = "", options: CurrencySearchOptions = {}): CurrencyRecordMatch[] {
   const query = normalize(text);
   if (query === "" && text.trim() !== "") return [];
@@ -130,7 +164,18 @@ export function findCurrencyRecords(text = "", options: CurrencySearchOptions = 
   return [...exact, ...textMatches, ...tagMatches, ...repeatedCodes];
 }
 
-/** Count matching records once per tag, including parents and tags with zero matches. */
+/**
+ * Count matching records once per tag, including parents and tags with zero matches.
+ *
+ * @param matches - Records to count. Default: all of them.
+ * @returns A count for each tag.
+ * @example
+ * ```ts
+ * import { currencyFacets, findCurrencyRecords } from "@johnmorrisdotca/kinshu";
+ *
+ * console.log(currencyFacets(findCurrencyRecords("yen")).tags.currency);
+ * ```
+ */
 export function currencyFacets(matches: readonly CurrencyRecordMatch[] = findCurrencyRecords()): {
   readonly tags: Readonly<Record<CurrencyTagId, number>>;
 } {
