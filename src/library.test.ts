@@ -1,6 +1,6 @@
 import { countries } from "@johnmorrisdotca/kuni";
 import { describe, expect, it } from "vitest";
-import { accepted, bitcoinLaws, breakdown, cashBreakdown, isCurrencyCode, quote } from "./index";
+import { accepted, bitcoinLaws, breakdown, CASH, cashBreakdown, fromMinor, isCurrencyCode, quote } from "./index";
 import { parts } from "./parts";
 import { bitcoinLaw } from "./bitcoin";
 import { currencies, currency } from "./currency";
@@ -124,5 +124,20 @@ describe("bitcoin", () => {
     expect(bitcoinLaw("CN")).toBeNull();
     expect(bitcoinLaw("SV")?.source).toMatch(/^https:\/\/www\.jurisprudencia\.gob\.sv\//);
     expect(bitcoinLaws()).toContainEqual(bitcoinLaw("sv"));
+  });
+});
+
+describe("every cash file", () => {
+  it.each(Object.values(CASH))("pays any cash amount of $code with its own pieces", (cash) => {
+    const smallest = Math.min(...cash.notes, ...cash.coins);
+    expect(cash.increment % smallest).toBe(0);
+    for (const minor of [1, 7, 99, 12_345]) {
+      const result = cashBreakdown(fromMinor(minor, currency(cash.code)?.exponent ?? 0), cash.code);
+      expect(result?.pieces.reduce((sum, piece) => sum + piece.minor * piece.count, 0)).toBe(result?.cashMinor);
+    }
+  });
+
+  it("refuses a drawer amount that cannot be counted", () => {
+    expect(() => breakdown(2 ** 60, [{ kind: "coin", minor: 1 }])).toThrow(RangeError);
   });
 });
