@@ -127,6 +127,15 @@ kazoku-page-header {
   border-radius: 8px;
   background: var(--surface);
 }
+/* A Japanese note or coin is named with its currency's name, so its row is wider. */
+:lang(ja) .money {
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+}
+@media (max-width: 899px) {
+  :lang(ja) .money {
+    min-height: 12.65rem;
+  }
+}
 .rows .when {
   color: var(--muted);
   text-align: right;
