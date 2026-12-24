@@ -2,6 +2,16 @@ import type { CashSet } from "../types";
 
 const checked = "2026-11-20";
 
+/**
+ * The CAD notes and coins, in minor units, with the page they were checked against.
+ *
+ * @example
+ * ```ts
+ * import { cad } from "@johnmorrisdotca/kinshu/cash/cad";
+ *
+ * console.log(cad.notes, cad.coins);
+ * ```
+ */
 export const cad: CashSet = {
   code: "CAD",
   notes: [10000, 5000, 2000, 1000, 500],

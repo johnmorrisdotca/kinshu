@@ -2,6 +2,16 @@ import type { CashSet } from "../types";
 
 const checked = "2026-11-20";
 
+/**
+ * The KRW notes and coins, in minor units, with the page they were checked against.
+ *
+ * @example
+ * ```ts
+ * import { krw } from "@johnmorrisdotca/kinshu/cash/krw";
+ *
+ * console.log(krw.notes, krw.coins);
+ * ```
+ */
 export const krw: CashSet = {
   code: "KRW",
   notes: [50000, 10000, 5000, 1000],
