@@ -47,7 +47,7 @@ export type {
  * console.log(VERSION);
  * ```
  */
-export const VERSION = "0.4.1";
+export const VERSION = "0.4.2";
 
 function piecesOf(cash: CashSet): Piece[] {
   return [
