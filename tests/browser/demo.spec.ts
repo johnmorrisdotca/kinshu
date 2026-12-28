@@ -60,7 +60,7 @@ test("On a phone the chosen currency and its money stand on the first screen", a
 });
 
 test("Bitcoin shows the checked law for El Salvador", async ({ page }) => {
-  await page.getByRole("tab", { name: "Bitcoin" }).click();
+  await page.getByRole("tab", { name: "How it works" }).click();
   await expect(page.getByRole("heading", { name: "El Salvador", level: 2 })).toBeVisible();
   await expect(page.getByText("Permitted", { exact: true })).toBeVisible();
   await expect(page.getByText(/makes private acceptance voluntary/)).toBeVisible();
@@ -68,7 +68,7 @@ test("Bitcoin shows the checked law for El Salvador", async ({ page }) => {
 });
 
 test("History updates when the year changes", async ({ page }) => {
-  await page.getByRole("tab", { name: "History" }).click();
+  await page.getByRole("tab", { name: "Browse" }).click();
   await expect(page.getByRole("heading", { name: "Canada", level: 2 })).toBeVisible();
   const note = page.getByText("CA$1 note", { exact: true });
   const issuing = page.getByRole("heading", { name: "Still being made" });
@@ -81,6 +81,13 @@ test("History updates when the year changes", async ({ page }) => {
   await page.locator("#country").selectOption("FR");
   await page.getByRole("button", { name: "Changes" }).click();
   await expect(page.locator("#history")).toContainText("6.55957");
+});
+
+test("old addresses still open the right view", async ({ page }) => {
+  for (const [hash, panel] of [["history", "browse"], ["law", "works"], ["quiz", "quiz"], ["cash", "lookup"]]) {
+    await page.goto(`/#${hash}`);
+    await expect(page.locator(`#${panel} #view`)).toBeVisible();
+  }
 });
 
 test("Quiz grades one answer and offers another question", async ({ page }) => {
@@ -108,11 +115,12 @@ test("The page reads in Japanese, with names from the package", async ({ page })
   await expect(page.locator("#record-title")).toHaveText("日本");
   await expect(page.locator("#deck")).toContainText("円");
   await expect(page.locator("#money li").first()).toContainText("紙幣");
-  await expect(page.locator("kazoku-page-credits")).toContainText("国名");
+  await expect(page.locator("footer.fam-foot")).toContainText("国名");
   await checkAccessibility(page);
 });
 
 test("Put it in your page: the choices reach the code, the picture and the embed page", async ({ page }) => {
+  await page.locator("#tab-use").click();
   const panel = page.getByTestId("embed-panel");
   await panel.scrollIntoViewIfNeeded();
   const code = panel.locator('[part="code"]');

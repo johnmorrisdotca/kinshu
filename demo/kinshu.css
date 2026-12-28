@@ -1,20 +1,6 @@
 /* Kinshu's own: the views, the map beside the record, the money and history rows. Everything shared is in family.css. */
-:root {
-  --intro-room: 8rem;
-  --intro-room-wide: 5.25rem;
-}
 :root [hidden] {
   display: none;
-}
-kazoku-page-header {
-  margin-bottom: 12px;
-}
-.views {
-  margin-bottom: 12px;
-}
-.views button {
-  white-space: nowrap;
-  padding: 0 4px;
 }
 .controls {
   display: grid;
@@ -132,6 +118,10 @@ kazoku-page-header {
   grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
 }
 @media (max-width: 899px) {
+  /* Reserve five rows for the nine denominations of yen on two columns. */
+  .money {
+    min-height: calc(5 * 1.9rem + 16px);
+  }
   :lang(ja) .money {
     min-height: 12.65rem;
   }
@@ -199,4 +189,3 @@ kazoku-page-header {
   --muted: #656962;
 }
 /* On a small phone the links, the language and the menu keep to one row in both languages. */
-@media (max-width: 389px) { header nav a { padding: 0 2px; } }

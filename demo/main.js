@@ -369,12 +369,6 @@ function draw() {
 
 function show(next) {
   mode = next;
-  for (const tab of document.querySelectorAll("[data-view]")) {
-    const on = tab.dataset.view === next;
-    tab.setAttribute("aria-selected", String(on));
-    tab.tabIndex = on ? 0 : -1;
-  }
-  $("view").setAttribute("aria-labelledby", `tab-${next}`);
   for (const el of document.querySelectorAll("[data-for]")) el.hidden = el.dataset.for !== next;
   $("law-english").hidden = next !== "law" || language.lang !== "ja";
   if (next === "quiz") ask();
@@ -386,8 +380,9 @@ function relabel() {
   fillCountries();
   for (const one of $("common").children) one.title = currencyName(one.value);
   map.setAttribute("lang", language.lang);
-  const docs = document.querySelector('[data-say="pageDocs"]');
-  docs?.setAttribute("href", language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const docs of document.querySelectorAll('header a[data-say="pageDocs"]')) {
+    docs.href = language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html";
+  }
   $("law-english").hidden = mode !== "law" || language.lang !== "ja";
   draw();
 }
@@ -401,17 +396,26 @@ $("common").append(...TOP.map((code) => {
   return one;
 }));
 
-const tabs = [...document.querySelectorAll("[data-view]")];
-for (const [index, tab] of tabs.entries()) {
-  tab.addEventListener("click", () => show(tab.dataset.view));
-  tab.addEventListener("keydown", (event) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-    if (!step) return;
-    const to = tabs[(index + step + tabs.length) % tabs.length];
-    to.focus();
-    show(to.dataset.view);
-  });
+// One live map and record follow the selected tab, retaining the visitor's choices.
+const views = { lookup: "cash", browse: "history", works: "law", quiz: "quiz" };
+function switchView(tab) {
+  const next = views[tab];
+  if (!next || mode === next) return;
+  $(tab).append($("view"));
+  show(next);
 }
+document.addEventListener("family-tab", (event) => switchView(event.detail.tab));
+
+function followAddress() {
+  const old = location.hash.slice(1).replace(/^tab-/, "");
+  const tab = Object.keys(views).find((key) => views[key] === old);
+  if (tab && !views[old]) {
+    $("tab-" + tab).click();
+  } else {
+    switchView(document.querySelector('[data-family-tabs] [aria-selected="true"]').getAttribute("aria-controls"));
+  }
+}
+window.addEventListener("hashchange", followAddress);
 for (const one of $("parts").children) {
   one.addEventListener("click", () => {
     part = one.dataset.part;
@@ -474,4 +478,5 @@ followTheme();
 fillSelect();
 currencySelect.value = "JPY";
 relabel();
+followAddress();
 document.documentElement.dataset.ready = "true";

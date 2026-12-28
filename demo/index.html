@@ -9,14 +9,9 @@
   <body>
     <main>
       <!-- family:header -->
-      <!--frame:header-->
-      <div class="fam-tabs views" role="tablist" aria-label="View" data-say-label="views">
-        <button type="button" role="tab" id="tab-cash" aria-controls="view" data-view="cash" aria-selected="true" data-say="tabCash">Cash</button>
-        <button type="button" role="tab" id="tab-law" aria-controls="view" data-view="law" aria-selected="false" tabindex="-1" data-say="tabLaw">Bitcoin</button>
-        <button type="button" role="tab" id="tab-quiz" aria-controls="view" data-view="quiz" aria-selected="false" tabindex="-1" data-say="tabQuiz">Quiz</button>
-        <button type="button" role="tab" id="tab-history" aria-controls="view" data-view="history" aria-selected="false" tabindex="-1" data-say="tabHistory">History</button>
-      </div>
-      <div id="view" role="tabpanel" aria-labelledby="tab-cash">
+      <!--family:tabs-->
+      <!--tab:lookup-->
+      <div id="view">
         <div class="controls">
           <div class="fam-row" data-for="cash">
             <span class="fam-label" id="currency-label" data-say="currency">Currency</span>
@@ -73,7 +68,14 @@
           </section>
         </div>
       </div>
-      <!-- family:unreviewed -->
+      <!--tab:browse-->
+      <div data-view="history"></div>
+      <!--tab:works-->
+      <div data-view="law"></div>
+      <!--tab:quiz-->
+      <div data-view="quiz"></div>
+      <!--tab:use-->
+      <!--family:install-->
       <section class="more" aria-labelledby="embed-title">
         <h2 id="embed-title" data-say="embedTitle">Put it in your page</h2>
         <p data-say="embedText"></p>
@@ -93,7 +95,8 @@
           </div>
         </kazoku-embed-panel>
       </section>
-      <!--frame:credits-->
+      <!--/family:tabs-->
+      <!-- family:unreviewed -->
       <!-- family:footer -->
     </main>
     <!-- family:script -->
